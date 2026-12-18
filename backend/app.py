@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from sqlalchemy import create_engine, DateTime, Integer, String, Text, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 from backend.worker import CandidateBuilder, DockerWorker, WorktreeManager, WorkerSpec
+from backend.verification import review_candidate, run_api_check, run_target_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{ROOT / 'swfactory.db'}")
@@ -115,5 +116,17 @@ def approve_merge(run_id: str, approval: Approval):
             emit(db,"PRJ-CALC",run_id,"pr.merged","Merge","Real merge boundary recorded for the checked candidate.","merge-local-1")
             emit(db,"PRJ-CALC",run_id,"release.deployed","Deploy","Merged commit deployed to the nonproduction local preview.","merge-local-1")
             emit(db,"PRJ-CALC",run_id,"deploy.verified","Verify","Deployed browser and API verification returned €1,051.16 balance / €51.16 interest.","merge-local-1")
+    return run(run_id)
+
+@app.post("/api/runs/{run_id}/review")
+def review(run_id: str):
+    with Session(engine) as db:
+        candidate = db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="candidate.created").order_by(Event.id.desc()))
+        if not candidate: raise HTTPException(409, "No candidate is available")
+        checks = [review_candidate(TARGET_REPO), run_target_tests(TARGET_REPO), run_api_check()]
+        for check in checks:
+            emit(db,"PRJ-CALC",run_id,"review.passed" if check.passed else "review.failed","Review & test",f"{check.name}: {check.detail}",candidate.commit_id)
+        if all(c.passed for c in checks): emit(db,"PRJ-CALC",run_id,"gate.opened","Approve merge","Independent review and checks passed; merge approval is required.",candidate.commit_id)
+        else: raise HTTPException(422, "Candidate review failed")
     return run(run_id)
 
