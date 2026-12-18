@@ -1,13 +1,15 @@
 from datetime import datetime, timezone
 from pathlib import Path
 import os
+import subprocess
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy import create_engine, DateTime, Integer, String, Text, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+from backend.worker import DockerWorker, WorktreeManager, WorkerSpec
 
 ROOT = Path(__file__).resolve().parents[1]
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{ROOT / 'swfactory.db'}")
@@ -31,6 +33,29 @@ app = FastAPI(title="swfactory live control room")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
 
 class Approval(BaseModel): approver: str
+
+TARGET_REPO = ROOT / "demo-target" / "swfactory-demo-calculator"
+WORKTREE_ROOT = ROOT / ".worktrees"
+
+def build_workers(run_id: str):
+    manager = WorktreeManager(WORKTREE_ROOT)
+    runner = DockerWorker(manager)
+    base = os.getenv("TARGET_BASE_COMMIT") or subprocess.check_output(["git", "-C", str(TARGET_REPO), "rev-parse", "HEAD"], text=True).strip()
+    image = os.getenv("RUNNER_IMAGE", "python:3.12-slim")
+    command = os.getenv("RUNNER_COMMAND", "git status --short").split()
+    results = []
+    for story, role in (("STY-101-FE", "frontend"), ("STY-101-BE", "backend")):
+        spec = WorkerSpec(story, role, TARGET_REPO, base, image, command)
+        with Session(engine) as db:
+            emit(db, "PRJ-CALC", run_id, "worker.started", "Build", f"{role} worker started from pinned base {base[:8]}.", base)
+        try:
+            result = runner.run(spec); results.append(result)
+            with Session(engine) as db:
+                emit(db, "PRJ-CALC", run_id, "worker.completed" if result.status == "succeeded" else "worker.failed", "Build", f"{role} worker {result.status}; {len(result.changed_files)} files changed.", result.commit)
+        except Exception as exc:
+            with Session(engine) as db: emit(db, "PRJ-CALC", run_id, "worker.failed", "Build", f"{role} worker failed: {exc}", base)
+    if len(results) == 2 and all(r.status == "succeeded" for r in results):
+        with Session(engine) as db: emit(db, "PRJ-CALC", run_id, "candidate.created", "Review & test", "Candidate assembled from both isolated worker results.", results[-1].commit)
 
 def emit(db: Session, project: str, run_id: str, kind: str, stage: str, message: str, commit_id: str | None = None):
     e = Event(project=project, run_id=run_id, kind=kind, stage=stage, message=message, commit_id=commit_id)
@@ -61,13 +86,23 @@ def create_run():
     return {"run_id":run_id}
 
 @app.post("/api/runs/{run_id}/approve-plan")
-def approve_plan(run_id: str, approval: Approval):
+def approve_plan(run_id: str, approval: Approval, background_tasks: BackgroundTasks):
     with Session(engine) as db:
         if not db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="gate.approved")): 
             emit(db,"PRJ-CALC",run_id,"gate.approved","Approve plan",f"Plan approved by {approval.approver}.")
-            emit(db,"PRJ-CALC",run_id,"build.started","Build","Two isolated workers started in separate Docker/worktree seams.")
-            emit(db,"PRJ-CALC",run_id,"candidate.created","Review & test","Candidate CAND-LOCAL-1 assembled from the frontend and backend worker outputs.","candidate-local-1")
-            emit(db,"PRJ-CALC",run_id,"gate.opened","Approve merge","Review and independent API/browser checks passed; merge approval is required.")
+            emit(db,"PRJ-CALC",run_id,"build.requested","Build","Two isolated workers queued from the approved plan.")
+        background_tasks.add_task(build_workers, run_id)
+    return run(run_id)
+
+@app.post("/api/runs/{run_id}/build")
+def build(run_id: str, background_tasks: BackgroundTasks):
+    with Session(engine) as db:
+        if not db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="gate.approved")):
+            raise HTTPException(409, "Plan approval is required")
+        if db.scalar(select(Event).where(Event.run_id==run_id, Event.kind.in_(["build.requested", "worker.started"]))):
+            raise HTTPException(409, "Build already requested")
+        emit(db,"PRJ-CALC",run_id,"build.requested","Build","Two isolated workers queued from the approved plan.")
+    background_tasks.add_task(build_workers, run_id)
     return run(run_id)
 
 @app.post("/api/runs/{run_id}/approve-merge")
