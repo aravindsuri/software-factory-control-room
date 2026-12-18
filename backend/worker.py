@@ -56,6 +56,17 @@ class DockerWorker:
         finally:
             self.worktrees.remove(spec.repo, path)
 
+class CandidateBuilder:
+    """Integrate worker commits into a fresh candidate branch from the pinned base."""
+    def __init__(self, repo: Path): self.repo = repo
+    def assemble(self, base_commit: str, commits: list[str], branch: str) -> str:
+        subprocess.run(["git", "-C", str(self.repo), "switch", "--detach", base_commit], check=True, capture_output=True, text=True)
+        subprocess.run(["git", "-C", str(self.repo), "switch", "-C", branch], check=True, capture_output=True, text=True)
+        for commit in commits:
+            if commit != base_commit:
+                subprocess.run(["git", "-C", str(self.repo), "cherry-pick", commit], check=True, capture_output=True, text=True)
+        return git(self.repo, "rev-parse", "HEAD")
+
 def write_result(result: WorkerResult, output: Path):
     output.parent.mkdir(parents=True, exist_ok=True); output.write_text(json.dumps(asdict(result), indent=2), encoding="utf-8")
 

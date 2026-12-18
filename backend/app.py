@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy import create_engine, DateTime, Integer, String, Text, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
-from backend.worker import DockerWorker, WorktreeManager, WorkerSpec
+from backend.worker import CandidateBuilder, DockerWorker, WorktreeManager, WorkerSpec
 
 ROOT = Path(__file__).resolve().parents[1]
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{ROOT / 'swfactory.db'}")
@@ -54,8 +54,10 @@ def build_workers(run_id: str):
                 emit(db, "PRJ-CALC", run_id, "worker.completed" if result.status == "succeeded" else "worker.failed", "Build", f"{role} worker {result.status}; {len(result.changed_files)} files changed.", result.commit)
         except Exception as exc:
             with Session(engine) as db: emit(db, "PRJ-CALC", run_id, "worker.failed", "Build", f"{role} worker failed: {exc}", base)
-    if len(results) == 2 and all(r.status == "succeeded" for r in results):
-        with Session(engine) as db: emit(db, "PRJ-CALC", run_id, "candidate.created", "Review & test", "Candidate assembled from both isolated worker results.", results[-1].commit)
+    commits = [r.commit for r in results if r.commit]
+    if len(results) == 2 and all(r.status == "succeeded" for r in results) and len(set(commits)) == 2:
+        candidate = CandidateBuilder(TARGET_REPO).assemble(base, commits, f"candidate/{run_id.lower()}")
+        with Session(engine) as db: emit(db, "PRJ-CALC", run_id, "candidate.created", "Review & test", "Candidate assembled by cherry-picking both isolated worker commits.", candidate)
 
 def emit(db: Session, project: str, run_id: str, kind: str, stage: str, message: str, commit_id: str | None = None):
     e = Event(project=project, run_id=run_id, kind=kind, stage=stage, message=message, commit_id=commit_id)
