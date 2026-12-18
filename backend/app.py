@@ -37,11 +37,12 @@ class Approval(BaseModel): approver: str
 
 TARGET_REPO = ROOT / "demo-target" / "swfactory-demo-calculator"
 WORKTREE_ROOT = ROOT / ".worktrees"
+PROJECT_BASE_COMMIT = "8cf28b5f9b319a1648f7f9b515685f9e7474cbbe"
 
 def build_workers(run_id: str):
     manager = WorktreeManager(WORKTREE_ROOT)
     runner = DockerWorker(manager)
-    base = os.getenv("TARGET_BASE_COMMIT") or subprocess.check_output(["git", "-C", str(TARGET_REPO), "rev-parse", "HEAD"], text=True).strip()
+    base = os.getenv("TARGET_BASE_COMMIT") or PROJECT_BASE_COMMIT
     results = []
     for story, role in (("STY-101-FE", "frontend"), ("STY-101-BE", "backend")):
         image = os.getenv("RUNNER_IMAGE", "swfactory-local-worker:dev")
