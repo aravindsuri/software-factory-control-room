@@ -1,0 +1,11 @@
+{
+  "id": "PRJ-CALC",
+  "jira_site": "local-fixture",
+  "project_key": "LOCAL",
+  "eligible_intake_status": "Ready for development",
+  "target_repo": "demo-target/swfactory-demo-calculator",
+  "base_branch": "main",
+  "worker_profiles": ["frontend", "backend"],
+  "test_commands": ["python -m pytest backend/test_calculator.py", "browser acceptance against http://localhost:3100"],
+  "approved_deploy_target": "local-preview"
+}

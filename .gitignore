@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+backend/.pytest_cache/
+backend/.venv/
+reference/dist/
+swfactory.db
+demo-target/swfactory-demo-calculator/.git
+
