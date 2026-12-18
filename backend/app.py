@@ -78,6 +78,12 @@ def run(run_id: str):
         rows = db.scalars(select(Event).where(Event.run_id == run_id).order_by(Event.id)).all()
         return {"run_id": run_id, "events": [{"id":e.id,"kind":e.kind,"stage":e.stage,"message":e.message,"commit_id":e.commit_id,"created_at":e.created_at.isoformat()} for e in rows]}
 
+@app.get("/api/runs/latest")
+def latest_run():
+    with Session(engine) as db:
+        run_id = db.scalar(select(Event.run_id).order_by(Event.id.desc()).limit(1))
+    return run(run_id) if run_id else {"run_id": None, "events": []}
+
 @app.post("/api/runs")
 def create_run():
     with Session(engine) as db:
