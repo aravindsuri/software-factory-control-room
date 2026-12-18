@@ -10,4 +10,6 @@ backend/.venv/
 reference/dist/
 swfactory.db
 demo-target/swfactory-demo-calculator/.git
+.worktrees/
+.pytest-temp/
 

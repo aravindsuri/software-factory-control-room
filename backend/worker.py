@@ -1,7 +1,7 @@
 """Isolated worker seam: every story gets its own worktree and container."""
 from dataclasses import dataclass, asdict
 from pathlib import Path
-import json, os, subprocess, uuid
+import json, os, shutil, subprocess, uuid
 
 @dataclass
 class WorkerSpec:
@@ -35,6 +35,7 @@ class WorktreeManager:
     def create(self, spec: WorkerSpec) -> Path:
         path = self.root / f"{spec.story_id}-{uuid.uuid4().hex[:8]}"
         path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists(): shutil.rmtree(path)
         subprocess.run(["git", "-C", str(spec.repo), "worktree", "add", "--detach", str(path), spec.base_commit], check=True, capture_output=True, text=True)
         return path
     def remove(self, repo: Path, path: Path):
@@ -46,7 +47,13 @@ class DockerWorker:
         import time
         started = time.monotonic(); path = self.worktrees.create(spec); container = None
         try:
-            args = ["docker", "run", "--rm", "--label", f"swfactory.story={spec.story_id}", "--label", f"swfactory.role={spec.role}", "-v", f"{path}:/workspace", "-w", "/workspace"]
+            # Windows Git writes a host path into the worktree .git pointer. The
+            # container needs the shared Git metadata mounted at a stable Linux path.
+            pointer = path / ".git"
+            metadata = spec.repo / ".git"
+            if pointer.is_dir(): shutil.rmtree(pointer)
+            pointer.write_text(f"gitdir: /repo/.git/worktrees/{path.name}\n", encoding="utf-8")
+            args = ["docker", "run", "--rm", "--label", f"swfactory.story={spec.story_id}", "--label", f"swfactory.role={spec.role}", "-v", f"{path}:/workspace", "-v", f"{spec.repo}:/repo", "-w", "/workspace"]
             args += [spec.image, *spec.command]
             proc = subprocess.run(args, capture_output=True, text=True, timeout=spec.timeout_seconds)
             commit = git(path, "rev-parse", "HEAD") if proc.returncode == 0 else None
