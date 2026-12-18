@@ -24,6 +24,6 @@ def run_api_check(url: str = 'http://localhost:8100/calculate') -> CheckResult:
     except Exception as exc: return CheckResult('API acceptance', False, str(exc))
 
 def run_target_tests(repo: Path) -> CheckResult:
-    proc = subprocess.run(['python','-m','pytest','backend/test_calculator.py','-q'], cwd=repo, capture_output=True, text=True)
+    proc = subprocess.run(['docker','compose','run','--rm','backend','python','-m','pytest','test_calculator.py','-q'], cwd=repo, capture_output=True, text=True, timeout=120)
     return CheckResult('independent target tests', proc.returncode == 0, (proc.stdout + proc.stderr)[-4000:])
 
