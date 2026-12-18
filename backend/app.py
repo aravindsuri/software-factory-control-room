@@ -79,10 +79,9 @@ def run(run_id: str):
 
 @app.post("/api/runs")
 def create_run():
-    run_id = "RUN-LOCAL-001"
     with Session(engine) as db:
-        existing = db.scalar(select(Event).where(Event.run_id == run_id).limit(1))
-        if existing: raise HTTPException(409, "An active run already exists")
+        count = len(db.scalars(select(Event.run_id).distinct()).all())
+        run_id = f"RUN-LOCAL-{count + 1:04d}"
         emit(db,"PRJ-CALC",run_id,"run.created","Intake","Selected LOCAL-101 from the configured Calculator project backlog.")
         emit(db,"PRJ-CALC",run_id,"plan.ready","Plan","Pi prepared frontend and backend stories with a shared POST /calculate contract.")
         emit(db,"PRJ-CALC",run_id,"gate.opened","Approve plan","Product-owner approval is required before workers start.")
@@ -91,10 +90,10 @@ def create_run():
 @app.post("/api/runs/{run_id}/approve-plan")
 def approve_plan(run_id: str, approval: Approval, background_tasks: BackgroundTasks):
     with Session(engine) as db:
-        if not db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="gate.approved")): 
+        if not db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="gate.approved")):
             emit(db,"PRJ-CALC",run_id,"gate.approved","Approve plan",f"Plan approved by {approval.approver}.")
             emit(db,"PRJ-CALC",run_id,"build.requested","Build","Two isolated workers queued from the approved plan.")
-        background_tasks.add_task(build_workers, run_id)
+            background_tasks.add_task(build_workers, run_id)
     return run(run_id)
 
 @app.post("/api/runs/{run_id}/build")
