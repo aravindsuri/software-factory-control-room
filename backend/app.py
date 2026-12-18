@@ -124,14 +124,27 @@ def approve_merge(run_id: str, approval: Approval):
     return run(run_id)
 
 @app.post("/api/runs/{run_id}/review")
-def review(run_id: str):
+def review(run_id: str, force_failure: bool = False):
     with Session(engine) as db:
         candidate = db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="candidate.created").order_by(Event.id.desc()))
         if not candidate: raise HTTPException(409, "No candidate is available")
         checks = [review_candidate(TARGET_REPO), run_target_tests(TARGET_REPO), run_api_check()]
+        if force_failure:
+            checks[1] = type(checks[1])(checks[1].name, False, "Demo repair finding: annual compounding returned instead of monthly compounding")
         for check in checks:
             emit(db,"PRJ-CALC",run_id,"review.passed" if check.passed else "review.failed","Review & test",f"{check.name}: {check.detail}",candidate.commit_id)
         if all(c.passed for c in checks): emit(db,"PRJ-CALC",run_id,"gate.opened","Approve merge","Independent review and checks passed; merge approval is required.",candidate.commit_id)
         else: raise HTTPException(422, "Candidate review failed")
+    return run(run_id)
+
+@app.post("/api/runs/{run_id}/repair")
+def repair(run_id: str, background_tasks: BackgroundTasks):
+    with Session(engine) as db:
+        candidate = db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="candidate.created").order_by(Event.id.desc()))
+        failure = db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="review.failed", Event.commit_id==candidate.commit_id if candidate else ""))
+        if not candidate or not failure: raise HTTPException(409, "A failed current candidate review is required")
+        emit(db,"PRJ-CALC",run_id,"finding.sent","Review & test","Repair finding routed to the backend worker for a bounded retry.",candidate.commit_id)
+        emit(db,"PRJ-CALC",run_id,"repair.requested","Build","Backend repair attempt queued from the approved base.",candidate.commit_id)
+    background_tasks.add_task(build_workers, run_id)
     return run(run_id)
 
