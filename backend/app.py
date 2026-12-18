@@ -84,6 +84,10 @@ def latest_run():
         run_id = db.scalar(select(Event.run_id).order_by(Event.id.desc()).limit(1))
     return run(run_id) if run_id else {"run_id": None, "events": []}
 
+@app.get("/api/latest-run")
+def latest_run_alias():
+    return latest_run()
+
 @app.post("/api/runs")
 def create_run():
     with Session(engine) as db:
