@@ -111,6 +111,11 @@ def build(run_id: str, background_tasks: BackgroundTasks):
 @app.post("/api/runs/{run_id}/approve-merge")
 def approve_merge(run_id: str, approval: Approval):
     with Session(engine) as db:
+        candidate = db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="candidate.created").order_by(Event.id.desc()))
+        merge_gate = db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="gate.opened", Event.stage=="Approve merge").order_by(Event.id.desc()))
+        failed = db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="review.failed", Event.commit_id==candidate.commit_id if candidate else ""))
+        if not candidate or not merge_gate or failed:
+            raise HTTPException(409, "Current candidate has not passed independent review")
         if not db.scalar(select(Event).where(Event.run_id==run_id, Event.kind=="pr.merged")):
             emit(db,"PRJ-CALC",run_id,"gate.approved","Approve merge",f"Merge approved by {approval.approver}.")
             emit(db,"PRJ-CALC",run_id,"pr.merged","Merge","Real merge boundary recorded for the checked candidate.","merge-local-1")
