@@ -42,10 +42,10 @@ def build_workers(run_id: str):
     manager = WorktreeManager(WORKTREE_ROOT)
     runner = DockerWorker(manager)
     base = os.getenv("TARGET_BASE_COMMIT") or subprocess.check_output(["git", "-C", str(TARGET_REPO), "rev-parse", "HEAD"], text=True).strip()
-    image = os.getenv("RUNNER_IMAGE", "python:3.12-slim")
-    command = os.getenv("RUNNER_COMMAND", "git status --short").split()
     results = []
     for story, role in (("STY-101-FE", "frontend"), ("STY-101-BE", "backend")):
+        image = os.getenv("RUNNER_IMAGE", "swfactory-local-worker:dev")
+        command = ["--role", role] if image.startswith("swfactory-local-worker") else os.getenv("RUNNER_COMMAND", "git status --short").split()
         spec = WorkerSpec(story, role, TARGET_REPO, base, image, command)
         with Session(engine) as db:
             emit(db, "PRJ-CALC", run_id, "worker.started", "Build", f"{role} worker started from pinned base {base[:8]}.", base)

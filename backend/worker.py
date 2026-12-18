@@ -47,17 +47,19 @@ class DockerWorker:
         import time
         started = time.monotonic(); path = self.worktrees.create(spec); container = None
         try:
-            # Windows Git writes a host path into the worktree .git pointer. The
-            # container needs the shared Git metadata mounted at a stable Linux path.
-            pointer = path / ".git"
-            metadata = spec.repo / ".git"
-            if pointer.is_dir(): shutil.rmtree(pointer)
-            pointer.write_text(f"gitdir: /repo/.git/worktrees/{path.name}\n", encoding="utf-8")
-            args = ["docker", "run", "--rm", "--label", f"swfactory.story={spec.story_id}", "--label", f"swfactory.role={spec.role}", "-v", f"{path}:/workspace", "-v", f"{spec.repo}:/repo", "-w", "/workspace"]
+            args = ["docker", "run", "--rm", "--label", f"swfactory.story={spec.story_id}", "--label", f"swfactory.role={spec.role}", "-v", f"{path}:/workspace", "-w", "/workspace"]
             args += [spec.image, *spec.command]
             proc = subprocess.run(args, capture_output=True, text=True, timeout=spec.timeout_seconds)
-            commit = git(path, "rev-parse", "HEAD") if proc.returncode == 0 else None
-            files = git(path, "diff", "--name-only", spec.base_commit).splitlines()
+            tracked = git(path, "diff", "--name-only", spec.base_commit).splitlines()
+            untracked = [line[3:] for line in git(path, "status", "--porcelain").splitlines() if line.startswith("?? ")]
+            files = sorted(set(tracked + untracked))
+            commit = None
+            if proc.returncode == 0 and files:
+                subprocess.run(["git", "-C", str(path), "config", "user.email", "swfactory@local"], check=True, capture_output=True, text=True)
+                subprocess.run(["git", "-C", str(path), "config", "user.name", "swfactory runner"], check=True, capture_output=True, text=True)
+                subprocess.run(["git", "-C", str(path), "add", "--", *files], check=True, capture_output=True, text=True)
+                subprocess.run(["git", "-C", str(path), "commit", "-m", f"Implement {spec.story_id} with {spec.role} worker"], check=True, capture_output=True, text=True)
+                commit = git(path, "rev-parse", "HEAD")
             status = "succeeded" if proc.returncode == 0 else "failed"
             return WorkerResult(spec.story_id, spec.role, status, container, str(path), commit, files, proc.stdout[-20000:], proc.stderr[-20000:], round(time.monotonic()-started, 2))
         finally:
