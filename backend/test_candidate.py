@@ -7,5 +7,6 @@ def test_candidate_builder_cherry_picks_worker_commit(tmp_path):
     (repo/'base.txt').write_text('base'); subprocess.run(['git','add','.'],cwd=repo,check=True); subprocess.run(['git','commit','-m','base'],cwd=repo,check=True,capture_output=True)
     base=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(); (repo/'worker.txt').write_text('worker'); subprocess.run(['git','add','.'],cwd=repo,check=True); subprocess.run(['git','commit','-m','worker'],cwd=repo,check=True,capture_output=True); worker=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()
     candidate=CandidateBuilder(repo).assemble(base,[worker],'candidate/test')
-    assert candidate == worker
+    assert candidate != base
+    assert candidate != worker
     assert (repo/'worker.txt').exists()
