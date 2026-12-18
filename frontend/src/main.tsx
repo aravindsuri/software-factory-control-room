@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
+import './reference-styles.css';
 type Event={id:number;kind:string;stage:string;message:string;commit_id?:string};
 const stages=['Intake','Plan','Approve plan','Build','Review & test','Approve merge','Merge','Deploy','Verify'];
 const api=(p:string,o?:RequestInit)=>fetch(`http://localhost:8005${p}`,o).then(async r=>{const b=await r.json();if(!r.ok)throw new Error(b.detail||'Request failed');return b});
