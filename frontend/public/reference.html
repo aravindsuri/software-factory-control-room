@@ -201,7 +201,7 @@ tr.att td:first-child{box-shadow:inset 4px 0 0 var(--or)}
 /* run: requirement + controls */
 .req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:start;background:#fff;border:0;padding:0;margin-bottom:18px}
 .req .kind{display:block;font-size:.85rem;font-weight:700;color:var(--ink);margin-bottom:6px}
-.req textarea{width:100%;min-height:92px;resize:vertical;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:1.1rem;line-height:1.45;color:var(--ink);background:#fff}
+.req textarea{width:100%;min-height:120px;resize:vertical;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:1.1rem;line-height:1.45;color:var(--ink);background:#fff}
 .req textarea[readonly]{background:var(--soft);border-color:var(--soft)}
 .req textarea:focus-visible{outline:3px solid var(--or);outline-offset:1px}
 .presets{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
@@ -296,6 +296,70 @@ button.lnk:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .fld{display:flex;flex-direction:column;gap:6px;font-weight:600;margin:10px 0}.fld input{min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;font-size:1rem}
 .drop{border:2px dashed var(--g);border-radius:12px;padding:26px;text-align:center;color:var(--g);font-weight:600;margin:12px 0;background:var(--gs)}
 .ups{list-style:none;padding:0}.ups li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+/* ===== Jira tree pane ===== */
+.shell{display:grid;grid-template-columns:340px minmax(0,1fr);gap:26px;max-width:1880px;margin:0 auto;padding:0 32px;align-items:start}
+.shell.closed{grid-template-columns:58px minmax(0,1fr)}
+.content{min-width:0}
+.jira{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:12px 10px 12px 12px;margin-top:6px}
+.shell.closed .jira{padding:8px 6px}
+.jh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.jh b{font-size:1.05rem}
+.jtog{min-height:34px;padding:0 10px;font-size:.85rem}
+.jseg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}.jseg button{min-height:30px;padding:0 10px;font-size:.78rem;border-radius:15px;border-width:1px}.jseg .on{background:var(--g);color:#fff}
+.tb{border-top:1px solid var(--line);padding:4px 0}.tb:first-child{border-top:0}
+.tn{all:unset;box-sizing:border-box;display:flex;align-items:flex-start;gap:6px;width:100%;padding:5px 4px;border-radius:7px;font-size:.84rem;line-height:1.3;cursor:pointer}
+.tn:hover{background:var(--soft)}.tn:focus-visible{outline:3px solid var(--or);outline-offset:-2px}
+div.tn{cursor:default}div.tn:hover{background:none}
+.tn.l1{font-weight:700;font-size:.9rem}.tn.l2{padding-left:16px}.tn.l3{padding-left:40px;font-size:.8rem}
+.tn.hd{color:var(--mut);font-weight:600;font-size:.78rem;justify-content:space-between;padding-top:6px}
+.tn .tt{flex:1;min-width:0;overflow-wrap:anywhere}
+.tn .k{font:600 .7rem "JetBrains Mono",Consolas,monospace;color:var(--mut);flex:none}
+.tn.l1 .k{margin-left:2px}
+.tn .car{width:12px;flex:none;color:var(--mut);font-size:.7rem;cursor:pointer}
+.tn.live{background:var(--gs)}.tn.cur{background:var(--gs)}
+.tn.note2{color:var(--mut);font-style:italic;font-size:.78rem}
+.dimx{opacity:.8}
+.cnt{font-weight:600}
+.jbar{height:5px;background:var(--soft);border-radius:3px;margin:2px 4px 4px 16px;overflow:hidden}.jbar i{display:block;height:100%;background:var(--g);transition:width .5s}
+.ji{width:15px;height:15px;margin-top:1px;flex:none;border-radius:4px;border:1.5px solid #aab5b1;display:inline-flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;color:#fff;background:#fff}
+.ji.s-prog{border-color:var(--g);background:var(--gs);color:var(--g);font-size:.55rem}.ji.s-rev{border-color:var(--g);background:var(--gs);color:var(--g)}
+.ji.s-done{border-color:var(--g);background:var(--g)}.ji.s-wait,.ji.s-find,.ji.s-block{border-color:var(--or);background:var(--or)}
+.ja{width:19px;height:19px;flex:none;border-radius:50%;background:var(--gs);color:var(--g);font-size:.62rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.ja.on{background:var(--g);color:#fff}.ja.p{background:var(--or);color:#fff;font-size:.55rem}
+.bw,.bo{font-style:normal;font-size:.68rem;font-weight:700;border-radius:9px;padding:0 6px;line-height:17px;flex:none}
+.bw{background:var(--g);color:#fff}.bo{background:var(--or);color:#fff}
+.jnote{color:var(--mut);font-size:.72rem;margin:10px 4px 0}
+.jrail{display:flex;flex-direction:column;align-items:center;gap:8px}.jrl{font-size:.7rem;font-weight:700;color:var(--mut)}
+.jb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:8px;width:44px;font-size:.7rem}
+.jb:hover,.jb.cur{background:var(--gs)}.jb b{font:700 .68rem "JetBrains Mono",Consolas,monospace}
+.jb:focus-visible{outline:3px solid var(--or)}
+.acl{margin-top:8px;font-size:.95rem}.acl b{font-size:.8rem;color:var(--mut)}.acl ul{margin:2px 0 0;padding-left:20px}
+.jl{font:700 .75rem "JetBrains Mono",Consolas,monospace;color:var(--mut)}
+.seq.dep{margin:0 0 14px}.seq.dep span{background:#fff;border:1.5px solid var(--line)}.seq.dep b{color:var(--g)}
+.w-j{color:#8fd3ff}
+.shell .mainx{grid-template-columns:minmax(0,1fr) 440px}
+.shell.closed .mainx{grid-template-columns:minmax(0,1fr) 500px}
+/* ===== project pane (inside a project) ===== */
+.shell.nopane{grid-template-columns:minmax(0,1fr)}.shell.nopane .jira{display:none}
+.shell.nopane .mainx{grid-template-columns:minmax(0,1fr) 500px}
+.chev{min-height:38px;min-width:38px;padding:0;font-size:1.6rem;line-height:1;font-weight:700;border-radius:10px}
+.jh{align-items:flex-start;gap:8px}.jh .k{display:block;font:600 .72rem "JetBrains Mono",Consolas,monospace;color:var(--mut);margin-top:2px}
+.tn.ovw{font-weight:700;font-size:.9rem;padding:7px 8px;margin:4px 0 8px;border:1.5px solid var(--line)}
+.tn.sel{background:var(--g)!important;color:#fff}.tn.sel .k,.tn.sel .rdy{color:#d7ece5}.tn.sel .ji.s-todo{background:#fff}.tn.sel .ja{background:#fff;color:var(--g)}.tn.sel .jai{background:#fff}
+.sph{display:flex;justify-content:space-between;font-size:.85rem;margin:4px 2px 0}.sph .cnt{color:var(--mut)}
+.jira .jbar{margin:4px 2px 10px}
+.grp{margin-top:6px}.tn.gh{font-size:.78rem;font-weight:700;color:var(--mut);text-transform:none;border-bottom:1px solid var(--line);border-radius:0;padding:6px 4px}
+.grp.att .tn.gh{color:var(--or)}
+.tn.gh .cnt{margin-left:auto;background:var(--soft);border-radius:9px;padding:0 7px;font-size:.72rem}
+.grp.att .tn.gh .cnt{background:var(--or);color:#fff}
+.tn.l2{padding-left:4px}.tn.l3{padding-left:30px}
+.rdy{display:block;color:var(--g2);font-size:.72rem;font-weight:600}
+.jai{flex:none;font-size:.65rem;font-weight:700;background:var(--gs);color:var(--g);border-radius:9px;padding:1px 6px}
+.newst{color:var(--g);font-weight:700;margin-top:8px;border:1.5px dashed var(--line)}.newst .plus{font-size:1rem;line-height:1}
+.jrail{gap:10px;padding-top:2px}.jrk{font:700 .72rem "JetBrains Mono",Consolas,monospace;color:var(--mut)}
+.bd{font-style:normal;font-size:.62rem;font-weight:700;color:var(--g);background:var(--gs);border-radius:9px;padding:0 5px;line-height:17px}
+.spc{display:flex;flex-direction:column;gap:3px;min-width:120px}.spc small{color:var(--mut);font-size:.78rem}.jbar.sm{margin:0;height:6px}
+.hint2{border:1.5px dashed var(--line);border-radius:12px;padding:14px 18px;color:var(--mut);margin:0 0 18px}
+.err{display:block;width:100%;color:var(--or);font-weight:700;font-size:.9rem}.err:empty{display:none}
 /* modal */
 .ov{position:fixed;inset:0;background:rgba(16,36,30,.45);display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:10}
 .md{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:86vh;overflow:auto;padding:24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
@@ -321,11 +385,11 @@ details summary{cursor:pointer;font-weight:600;color:var(--g)}
     <button class="pri" data-go="run">Open demo run</button>
   </div>
 </div></header>
-<div class="wrap">
+<div class="shell" id="shell"><aside class="jira" id="jira" aria-label="Jira boards"></aside><div class="content">
   <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
   <main id="view"></main>
   <p class="foot">Simulation for a management demo. Projects, people's workload, usage, tokens, model spend, code, commits, test results, pull request and release IDs are illustrative sample data. In the real factory each stage is driven by Pi, Pi Durable, Jira, the runner and the review pipeline. The production release is outside this simulation and stays a separate IT approval.</p>
-</div>
+</div></div>
 <div class="ov" id="ov" hidden><div class="md" role="dialog" aria-modal="true" id="md"></div></div>
 
 <script>
@@ -445,11 +509,23 @@ const SPECS={
   app:'dealer'}
 };
 const PRESETS=['calc','contracts','returns','dealer'];
+/* Jira: each scenario is a user story in the active sprint of its project's board; Pia splits it into sub-tasks */
+const JIRA={
+ calc:{pkey:'CALC',story:'CALC-7',subs:['CALC-8','CALC-9'],sprint:'Sprint 3 · 9–20 Dec',epic:'CALC-1 · Advisor tools',
+  sac:['Enter amount, annual interest rate, years and compounding','See the end balance and the interest earned, in euro with two decimals','Monthly compounding by default: €1,000 at 5% for 1 year gives €1,051.16']},
+ contracts:{pkey:'MOS',story:'MOS-142',subs:['MOS-151','MOS-152'],sprint:'Sprint 24 · 9–20 Dec',epic:'MOS-118 · Contract lifecycle',
+  sac:['See contracts ending in the next 30, 60 or 90 days, day 90 included','Send the customer a reminder from the list, once per contract and day','Every reminder is logged']},
+ returns:{pkey:'MOS',story:'MOS-147',subs:['MOS-155','MOS-156'],sprint:'Sprint 24 · 9–20 Dec',epic:'MOS-119 · Vehicle returns',
+  sac:['Checklist per returned truck, grouped by area','Damage notes with photos','Cannot be submitted without the odometer reading']},
+ dealer:{pkey:'MOS',story:'MOS-145',subs:['MOS-154','MOS-153'],sprint:'Sprint 24 · 9–20 Dec',epic:'MOS-118 · Contract lifecycle',sequential:true,
+  seqWhy:'The upload screen shows the service\u2019s file checks and messages, so the service is built first and the screen after it.',
+  sac:['Upload signed PDF or JPG documents for a contract, up to 20 MB each','See that each document arrived','The back office sees new uploads in its queue']}};
+Object.entries(JIRA).forEach(([k,v])=>Object.assign(SPECS[k],v));
 /* A requirement typed by hand: a generic, still fixed, two-task plan in the project of the selected example */
 function customSpec(text,base){
   const t=text.trim().replace(/\s+/g,' ');const title=t.length>52?t.slice(0,50).replace(/\s\S*$/,'')+'…':t;
-  return {key:'custom',label:'Your requirement',project:base.project,reqId:'REQ-NEW',run:'RUN-0146',source:'Confluence · typed in the demo',
-  title,product:'the new feature',text:t,notes:'Typed into the demo. The planner uses a general two-task plan: a screen and the service behind it.',
+  return {key:'custom',label:'New story',project:base.project,reqId:'REQ-NEW',run:'RUN-0146',source:'Typed in the demo',
+  title,product:'the new feature',text:t,notes:'Typed into the demo. Pia uses a general plan: a screen and the service behind it.',
   fe:{title:'Screen for the request (React/TypeScript)',us:'As a user I want a screen for this request, so I can do it in one place.',
    ac:['Form or list as described in the request','Clear messages when something is missing','Works on a laptop and a tablet'],
    m1:['Screen and messages built','Felix built the screen and its messages'],
@@ -471,8 +547,9 @@ function customSpec(text,base){
    fixPlain:'Bea fixed it: required fields are now checked, and she added a test so it can\u2019t happen again',
    fixCode:['+ validate_required(item)','+ def test_required_fields():','+     assert post({}).status_code == 422']},
   verify:['Health endpoint responds','A request without a required field is rejected','The new screen loads and saves a test entry'],
-  app:'list'}}
-const num=s=>s.reqId.replace('REQ-','');
+  app:'list',pkey:base.pkey,story:base.pkey+'-160',subs:[base.pkey+'-161',base.pkey+'-162'],sprint:base.sprint,epic:'Not linked to an epic yet',
+  sac:['As described in the story','Clear messages when something is missing','Saved and logged']}}
+const runKey=s=>'run-'+s.story.toLowerCase();
 /* =========================================================================
    1. EVENT SCRIPT  (data only, no rendering)
    One fixed event sequence per scenario. Event names follow the UI spec;
@@ -482,45 +559,46 @@ const num=s=>s.reqId.replace('REQ-','');
    ========================================================================= */
 let SP=SPECS.calc;
 const IDS={pi:'AG-PI-01',afe:'AG-FE-01',abe:'AG-BE-01',rv:'AG-RV-01',base:'4f2a9c1'};
-function setIds(sp){const n=num(sp);Object.assign(IDS,{project:'PRJ-'+sp.project.toUpperCase(),run:sp.run,req:sp.reqId,fe:'STY-'+n+'-FE',be:'STY-'+n+'-BE'});
+function setIds(sp){Object.assign(IDS,{project:'PRJ-'+sp.project.toUpperCase(),run:sp.run,req:sp.story,fe:sp.subs[0],be:sp.subs[1]});
   AGENTS[IDS.afe].story=IDS.fe;AGENTS[IDS.abe].story=IDS.be;AGENTS[IDS.abe].job=sp.be.job;AGENTS[IDS.abe].jobLong=sp.be.jobLong}
 function buildScript(repair,sp){
   sp=sp||SP;setIds(sp);
   const C={project:IDS.project,run:IDS.run,requirement:IDS.req};
-  const ev=[];let t=0;
+  const ev=[];let t=0;const seq=!!sp.sequential;
   const E=(type,dt,ms,data)=>{t+=dt;ev.push({seq:ev.length+1,type,t,delay:ms,...C,...data})};
   const wf=IDS.fe.toLowerCase(),wb=IDS.be.toLowerCase();
-  E('requirement.imported',0,600,{title:sp.title,source:sp.source,text:sp.text,notes:sp.notes});
-  E('agent.created',3,1100,{agent:IDS.pi,role:'Planner agent',harness:'harness-planning',purpose:'Plan the requirement into tasks',
+  E('story.picked_up',0,600,{issue:IDS.req,title:sp.title,sprint:sp.sprint,epic:sp.epic,source:sp.source,text:sp.text,ac:sp.sac,notes:sp.notes,jira_status:'In progress'});
+  E('agent.created',3,1100,{agent:IDS.pi,role:'Planner agent',harness:'harness-planning',purpose:'Split the story into sub-tasks',
     code:['$ runner start ctr-sim-pi-2b9 --harness harness-planning --read-only']});
-  E('model.call',5,1400,{agent:IDS.pi,model:'Pi planner',tokens_in:14200,tokens_out:4200,code:['$ pi plan '+IDS.req,'reading '+sp.source+' …','reading the existing code base …']});
-  E('plan.story_drafted',6,1400,{story:IDS.fe,agent:IDS.pi,kind:'Frontend',title:sp.fe.title,us:sp.fe.us,ac:sp.fe.ac,
-    code:['task '+IDS.fe+'  '+sp.fe.title,...sp.fe.ac.map(a=>'  check: '+a)]});
-  E('plan.story_drafted',6,1400,{story:IDS.be,agent:IDS.pi,kind:'Backend',title:sp.be.title,us:sp.be.us,ac:sp.be.ac,
-    code:['task '+IDS.be+'  '+sp.be.title,...sp.be.ac.map(a=>'  check: '+a)]});
-  E('plan.ready',4,1600,{agent:IDS.pi,tasks:2,parallel:true,builders:2,dependencies:'none',contract_first:true,
-    summary:['Task 1: the screen','Task 2: '+sp.be.what],
-    code:['dependencies: none → build in parallel','contract first: '+sp.contract.endpoint,'builders needed: 2','$ pi checkpoint save "plan drafted"']});
+  E('model.call',5,1400,{agent:IDS.pi,model:'Pi planner',tokens_in:14200,tokens_out:4200,code:['$ pi plan '+IDS.req,'reading the story and its acceptance criteria …','reading the epic '+sp.epic+' and the existing code base …']});
+  const first=seq?['be',IDS.be,'Backend',sp.be]:['fe',IDS.fe,'Frontend',sp.fe],second=seq?['fe',IDS.fe,'Frontend',sp.fe]:['be',IDS.be,'Backend',sp.be];
+  [first,second].forEach(([k,key,kind,x])=>E('plan.subtask_drafted',6,1400,{subtask:key,parent:IDS.req,agent:IDS.pi,kind,title:x.title,desc:x.us,ac:x.ac,
+    code:['sub-task '+key+'  '+x.title,...x.ac.map(a=>'  check: '+a)]}));
+  E('plan.ready',4,1600,{agent:IDS.pi,story:IDS.req,subtasks:2,parallel:!seq,order:seq?[IDS.be,IDS.fe]:[IDS.fe,IDS.be],builders:2,pull_requests:1,contract_first:true,reason:seq?sp.seqWhy:'The screen and '+sp.be.short+' don\u2019t depend on each other once the API contract is fixed.',
+    code:[seq?'dependencies: '+IDS.fe+' needs '+IDS.be+' → build in sequence':'dependencies: none → build in parallel','contract first: '+sp.contract.endpoint,'builders needed: 2 · pull requests: 1 (same repository)','$ pi checkpoint save "plan drafted"']});
   E('checkpoint.saved',2,700,{label:'Plan drafted'});
-  E('gate.opened',2,900,{gate:'GATE-PLAN',name:'Approve plan',role:'Product owner',stories:[IDS.fe,IDS.be]});
-  E('gate.approved',2,900,{gate:'GATE-PLAN',role:'Product owner'});
+  E('gate.opened',2,900,{gate:'GATE-PLAN',name:'Approve plan',role:'Tech lead',subtasks:[IDS.fe,IDS.be]});
+  E('gate.approved',2,900,{gate:'GATE-PLAN',role:'Tech lead'});
+  E('jira.subtasks_created',2,900,{parent:IDS.req,subtasks:seq?[IDS.be,IDS.fe]:[IDS.fe,IDS.be]});
   E('contract.frozen',4,1300,{contract:sp.contract.id,endpoint:sp.contract.endpoint,request:sp.contract.request,response:sp.contract.response});
-  E('ticket.started',6,1300,{story:IDS.fe,agent:IDS.afe,container:'ctr-sim-fe-7c1',worktree:'worktrees/'+wf,harness:'harness-frontend-react',base:IDS.base,attempt:1,
-    code:['$ runner start ctr-sim-fe-7c1 --harness harness-frontend-react','$ git worktree add worktrees/'+wf+' '+IDS.base,'harness loaded: tools, skills, permissions (own worktree only)','contract '+sp.contract.id+' loaded']});
-  E('ticket.started',1,1100,{story:IDS.be,agent:IDS.abe,container:'ctr-sim-be-3d8',worktree:'worktrees/'+wb,harness:'harness-backend-fastapi',base:IDS.base,attempt:1,
-    code:['$ runner start ctr-sim-be-3d8 --harness harness-backend-fastapi','$ git worktree add worktrees/'+wb+' '+IDS.base,'harness loaded: tools, skills, permissions (own worktree only)','contract '+sp.contract.id+' loaded']});
-  E('ticket.progress',14,1500,{story:IDS.fe,agent:IDS.afe,milestone:sp.fe.m1[0],plain:sp.fe.m1[1],code:sp.fe.code});
-  E('model.call',0,500,{agent:IDS.afe,model:'Codex',tokens_in:32800,tokens_out:8400});
-  E('ticket.progress',4,1500,{story:IDS.be,agent:IDS.abe,milestone:sp.be.m1[0],plain:sp.be.m1[1],code:sp.be.code(repair)});
-  E('model.call',0,500,{agent:IDS.abe,model:'Codex',tokens_in:30100,tokens_out:8500});
-  E('ticket.progress',12,1500,{story:IDS.fe,agent:IDS.afe,milestone:'Worker tests passed (6 of 6)',plain:'Felix tested his own work: 6 of 6 checks pass',tests:6,
-    code:['$ npm test',...sp.fe.tests,'6 passed']});
-  E('ticket.progress',3,1500,{story:IDS.be,agent:IDS.abe,milestone:'Worker tests passed (5 of 5)',plain:'Bea tested her own work: 5 of 5 checks pass',tests:5,
-    code:['$ pytest',...sp.be.tests,'5 passed']});
-  E('ticket.patch_ready',9,1400,{story:IDS.fe,agent:IDS.afe,patch:'PATCH-FE-1',files:5,code:['$ git commit -am "'+IDS.fe+'"','patch PATCH-FE-1 · 5 files → runner']});
-  E('model.call',0,400,{agent:IDS.afe,model:'Codex',tokens_in:9800,tokens_out:2800});
-  E('ticket.patch_ready',4,1400,{story:IDS.be,agent:IDS.abe,patch:'PATCH-BE-1',files:3,note:repair?sp.repair.explain:'',code:['$ git commit -am "'+IDS.be+'"','patch PATCH-BE-1 · 3 files → runner']});
-  E('model.call',0,400,{agent:IDS.abe,model:'Codex',tokens_in:7700,tokens_out:2200});
+  const start=(k,dt,ms)=>k==='fe'?E('ticket.started',dt,ms,{story:IDS.fe,agent:IDS.afe,container:'ctr-sim-fe-7c1',worktree:'worktrees/'+wf,harness:'harness-frontend-react',base:IDS.base,attempt:1,
+      code:['$ runner start ctr-sim-fe-7c1 --harness harness-frontend-react','$ git worktree add worktrees/'+wf+' '+IDS.base,'harness loaded: tools, skills, permissions (own worktree only)','contract '+sp.contract.id+' loaded']})
+    :E('ticket.started',dt,ms,{story:IDS.be,agent:IDS.abe,container:'ctr-sim-be-3d8',worktree:'worktrees/'+wb,harness:'harness-backend-fastapi',base:IDS.base,attempt:1,
+      code:['$ runner start ctr-sim-be-3d8 --harness harness-backend-fastapi','$ git worktree add worktrees/'+wb+' '+IDS.base,'harness loaded: tools, skills, permissions (own worktree only)','contract '+sp.contract.id+' loaded']});
+  const prog=(k,dt)=>k==='fe'?E('ticket.progress',dt,1500,{story:IDS.fe,agent:IDS.afe,milestone:sp.fe.m1[0],plain:sp.fe.m1[1],code:sp.fe.code}):E('ticket.progress',dt,1500,{story:IDS.be,agent:IDS.abe,milestone:sp.be.m1[0],plain:sp.be.m1[1],code:sp.be.code(repair)});
+  const mc=(k,a,b,ms)=>E('model.call',0,ms,{agent:k==='fe'?IDS.afe:IDS.abe,model:'Codex',tokens_in:a,tokens_out:b});
+  const tests=(k,dt)=>k==='fe'?E('ticket.progress',dt,1500,{story:IDS.fe,agent:IDS.afe,milestone:'Worker tests passed (6 of 6)',plain:'Felix tested his own work: 6 of 6 checks pass',tests:6,code:['$ npm test',...sp.fe.tests,'6 passed']})
+    :E('ticket.progress',dt,1500,{story:IDS.be,agent:IDS.abe,milestone:'Worker tests passed (5 of 5)',plain:'Bea tested her own work: 5 of 5 checks pass',tests:5,code:['$ pytest',...sp.be.tests,'5 passed']});
+  const patch=(k,dt)=>k==='fe'?E('ticket.patch_ready',dt,1400,{story:IDS.fe,agent:IDS.afe,patch:'PATCH-FE-1',files:5,code:['$ git commit -am "'+IDS.fe+'"','patch PATCH-FE-1 · 5 files → runner']})
+    :E('ticket.patch_ready',dt,1400,{story:IDS.be,agent:IDS.abe,patch:'PATCH-BE-1',files:3,note:repair?sp.repair.explain:'',code:['$ git commit -am "'+IDS.be+'"','patch PATCH-BE-1 · 3 files → runner']});
+  if(seq){
+    start('be',6,1300);prog('be',14);mc('be',30100,8500,500);tests('be',10);patch('be',8);mc('be',7700,2200,400);
+    E('checkpoint.saved',2,600,{label:IDS.be+' returned'});
+    start('fe',4,1300);prog('fe',14);mc('fe',32800,8400,500);tests('fe',12);patch('fe',9);mc('fe',9800,2800,400);
+  }else{
+    start('fe',6,1300);start('be',1,1100);prog('fe',14);mc('fe',32800,8400,500);prog('be',4);mc('be',30100,8500,500);
+    tests('fe',12);tests('be',3);patch('fe',9);mc('fe',9800,2800,400);patch('be',4);mc('be',7700,2200,400);
+  }
   E('checkpoint.saved',2,600,{label:'Both patches returned'});
   E('candidate.created',6,1400,{candidate:'CAND-1',patches:['PATCH-FE-1','PATCH-BE-1'],base:IDS.base});
   E('agent.created',4,1100,{agent:IDS.rv,role:'Reviewer agent',harness:'harness-review',purpose:'Review the candidate independently',
@@ -551,13 +629,15 @@ function buildScript(repair,sp){
   }
   const cand=repair?'CAND-2':'CAND-1';
   E('checkpoint.saved',2,600,{label:'Candidate verified'});
-  E('pr.opened',4,1300,{pr:'PR-SIM-42',candidate:cand,evidence:['Review','API tests','Browser tests']});
+  E('pr.opened',4,1300,{pr:'PR-SIM-42',candidate:cand,story:IDS.req,evidence:['Review','API tests','Browser tests']});
   E('gate.opened',2,900,{gate:'GATE-MERGE',name:'Approve merge',role:'Tech lead',pr:'PR-SIM-42'});
   E('gate.approved',2,900,{gate:'GATE-MERGE',role:'Tech lead'});
   E('pr.merged',4,1400,{pr:'PR-SIM-42',candidate:cand,commit:'9e1b77d',branch:'main'});
-  E('release.deployed',10,1800,{release:'REL-SIM-3',environment:'Demo / Nonproduction',commit:'9e1b77d',automated:true});
+  E('jira.status_changed',1,700,{issues:[IDS.fe,IDS.be],to:'Done',reason:'Merged in PR-SIM-42'});
+  E('release.deployed',9,1800,{release:'REL-SIM-3',environment:'Demo / Nonproduction',commit:'9e1b77d',automated:true});
   E('deploy.verification_started',3,900,{release:'REL-SIM-3',check:'CHK-POST-1'});
   E('deploy.verified',8,1600,{release:'REL-SIM-3',check:'CHK-POST-1',checks:sp.verify});
+  E('jira.status_changed',1,900,{issues:[IDS.req],to:'Done',reason:'Verified in the demo environment'});
   return ev;
 }
 
@@ -565,14 +645,14 @@ function buildScript(repair,sp){
    2. STATE  (reducer: state changes only when an event is applied)
    ========================================================================= */
 const RATE={'Pi planner':3,'Codex':6,'Reviewer':4}; // illustrative € per 1M tokens
-const STAGES=[['Requirement','Confluence'],['Plan','Planner agent'],['Approve plan','Product owner',1],['Build','Decided by the plan'],['Review & test','Reviewer and tests'],['Approve merge','Tech lead',1],['Merge','PR merged'],['Deploy','Nonproduction'],['Verified','Demo environment']];
+const STAGES=[['Story','Jira sprint'],['Plan','Planner agent'],['Approve plan','Tech lead',1],['Build','Decided by the plan'],['Review & test','Reviewer and tests'],['Approve merge','Tech lead',1],['Merge','PR merged'],['Deploy','Nonproduction'],['Verified','Demo environment']];
 const AGENTS={
   'AG-PI-01':{id:'AG-PI-01',role:'Planner agent',name:'Pia',ini:'P',pron:'her',job:'Plans the work',jobLong:'Turns the request into tasks',model:'Pi planner',harness:'harness-planning',tools:['Read Confluence','Draft Jira stories','Planning skill','No code write']},
   'AG-FE-01':{id:'AG-FE-01',role:'Frontend agent',name:'Felix',ini:'F',pron:'his',job:'Builds the screen you see',jobLong:'Builds the screen you see (React/TypeScript)',model:'Codex',harness:'harness-frontend-react',tools:['Node and npm','React/TypeScript skill','Test runner (Vitest)','Write: own worktree only','No network except package mirror']},
   'AG-BE-01':{id:'AG-BE-01',role:'Backend agent',name:'Bea',ini:'B',pron:'her',job:'',jobLong:'',model:'Codex',harness:'harness-backend-fastapi',tools:['Python and pip','FastAPI skill','Test runner (pytest)','Write: own worktree only','No network except package mirror']},
   'AG-RV-01':{id:'AG-RV-01',role:'Reviewer agent',name:'Rita',ini:'R',pron:'her',job:'Checks the work',jobLong:'Checks the work with fresh eyes',model:'Reviewer',harness:'harness-review',tools:['Read diff','Comment on Jira','No write, no merge rights']}};
 function initState(repair){
-  return {repair,applied:[],stage:-1,req:null,plan:null,stories:{},contract:null,
+  return {repair,applied:[],stage:-1,req:null,plan:null,jira:{story:'To do',created:false,subs:{}},stories:{},contract:null,
     agents:Object.fromEntries(Object.keys(AGENTS).map(k=>[k,{status:'Idle',created:null,tin:0,tout:0,calls:0,milestones:[],code:[],started:null,ended:null,container:null,worktree:null,attempt:0}])),
     gates:{},candidates:{},checks:{},findings:{},pr:null,release:null,verify:null,checkpoints:0,tests:0,openGate:null,latest:'Not started',done:false};
 }
@@ -582,30 +662,32 @@ function apply(s,e){
   if(A&&e.code)A.code.push(...e.code);
   if(e.tests)s.tests+=e.tests;
   switch(e.type){
-    case 'requirement.imported': s.req={id:e.requirement,title:e.title,source:e.source,text:e.text,t:e.t}; s.stage=0; s.latest='Requirement imported'; break;
+    case 'story.picked_up': s.req={id:e.issue,title:e.title,source:e.source,text:e.text,ac:e.ac,sprint:e.sprint,epic:e.epic,t:e.t}; s.jira.story=e.jira_status; s.stage=0; s.latest='Story picked up'; break;
+    case 'jira.subtasks_created': s.jira.created=true; e.subtasks.forEach(k=>s.jira.subs[k]='To do'); s.latest='Sub-tasks created in Jira'; break;
+    case 'jira.status_changed': e.issues.forEach(k=>{if(k===s.req.id){s.jira.story=e.to;if(e.to==='Done')s.done=true}else s.jira.subs[k]=e.to}); break;
     case 'model.call': A.tin+=e.tokens_in; A.tout+=e.tokens_out; A.calls++; if(e.agent===IDS.pi){A.status='Running';s.stage=Math.max(s.stage,1)} if(e.agent===IDS.rv)A.status='Running'; break;
-    case 'plan.story_drafted': s.stories[e.story]={id:e.story,kind:e.kind,title:e.title,us:e.us,ac:e.ac,status:'Drafted'}; s.agents[IDS.pi].milestones.push('Drafted '+e.story); s.latest='Story '+e.story+' drafted'; s.stage=1; break;
+    case 'plan.subtask_drafted': s.stories[e.subtask]={id:e.subtask,kind:e.kind,title:e.title,us:e.desc,ac:e.ac,status:'Proposed'}; s.agents[IDS.pi].milestones.push('Drafted sub-task '+e.subtask); s.latest='Sub-task '+e.subtask+' drafted'; s.stage=1; break;
     case 'checkpoint.saved': s.checkpoints++; break;
-    case 'plan.ready': s.plan={tasks:e.tasks,parallel:e.parallel,builders:e.builders,summary:e.summary}; s.agents[IDS.pi].milestones.push('Plan ready: '+e.tasks+' tasks, '+e.builders+' builders in parallel'); s.latest='Plan ready'; break;
+    case 'plan.ready': s.plan={tasks:e.subtasks,parallel:e.parallel,order:e.order,builders:e.builders,prs:e.pull_requests,reason:e.reason}; s.agents[IDS.pi].milestones.push('Plan ready: '+e.subtasks+' sub-tasks, '+e.builders+' builders '+(e.parallel?'in parallel':'in sequence')); s.latest='Plan ready'; break;
     case 'agent.created': A.created=e.t; A.milestones.push('Created by the runner'); s.latest=AGENTS[e.agent].name+' created'; break;
     case 'gate.opened': s.gates[e.gate]={id:e.gate,name:e.name,role:e.role,openedT:e.t,status:'Waiting'}; s.openGate=e.gate; s.stage=e.gate==='GATE-PLAN'?2:5; s.latest='Waiting: '+e.name; if(e.gate==='GATE-PLAN'){s.agents[IDS.pi].status='Done';s.agents[IDS.pi].ended=e.t} break;
-    case 'gate.approved': Object.assign(s.gates[e.gate],{status:'Approved',by:e.by,at:e.at}); s.openGate=null; if(e.gate==='GATE-PLAN'){Object.values(s.stories).forEach(x=>x.status='Approved')} s.latest=e.gate==='GATE-PLAN'?'Plan approved':'Merge approved'; break;
+    case 'gate.approved': Object.assign(s.gates[e.gate],{status:'Approved',by:e.by,at:e.at}); s.openGate=null; if(e.gate==='GATE-PLAN'){Object.values(s.stories).forEach(x=>x.status='To do')} s.latest=e.gate==='GATE-PLAN'?'Plan approved':'Merge approved'; break;
     case 'contract.frozen': s.contract={id:e.contract,endpoint:e.endpoint,request:e.request,response:e.response}; s.latest='API contract frozen'; s.stage=3; break;
-    case 'ticket.started': if(A.created==null)A.created=e.t; Object.assign(A,{status:'Running',container:e.container,worktree:e.worktree,base:e.base,attempt:e.attempt}); if(A.started==null)A.started=e.t; A.ended=null; s.stories[e.story].status=e.attempt>1?'Repairing':'In progress'; A.milestones.push(e.attempt>1?'Restarted on the same worktree for FND-1':'Started in '+e.container); s.latest=AGENTS[e.agent].name+' started '+e.story; s.stage=e.attempt>1?4:3; break;
+    case 'ticket.started': if(A.created==null)A.created=e.t; Object.assign(A,{status:'Running',container:e.container,worktree:e.worktree,base:e.base,attempt:e.attempt}); if(A.started==null)A.started=e.t; A.ended=null; s.stories[e.story].status=e.attempt>1?'Repairing':'In progress'; s.jira.subs[e.story]='In progress'; A.milestones.push(e.attempt>1?'Restarted on the same worktree for FND-1':'Started in '+e.container); s.latest=AGENTS[e.agent].name+' started '+e.story; s.stage=e.attempt>1?4:3; break;
     case 'ticket.progress': A.milestones.push(e.milestone); s.latest=AGENTS[e.agent].name+': '+e.milestone; break;
-    case 'ticket.patch_ready': A.status='Done'; A.ended=e.t; A.patch=e.patch; A.milestones.push('Returned '+e.patch+' ('+e.files+' files)'); s.stories[e.story].status='Patch ready'; s.stories[e.story].files=e.files; s.latest=e.patch+' ready'; break;
+    case 'ticket.patch_ready': A.status='Done'; A.ended=e.t; A.patch=e.patch; A.milestones.push('Returned '+e.patch+' ('+e.files+' files)'); s.stories[e.story].status='Patch ready'; s.stories[e.story].files=e.files; s.jira.subs[e.story]='In review'; s.latest=e.patch+' ready'; break;
     case 'candidate.created': s.candidates[e.candidate]={id:e.candidate,patches:e.patches,base:e.base,t:e.t}; s.current=e.candidate; s.stage=4; s.latest='Candidate '+e.candidate+' combined'; if(s.findings['FND-1'])s.findings['FND-1'].status='Fixed in '+e.candidate; break;
     case 'review.passed': s.agents[IDS.rv].status='Done'; s.agents[IDS.rv].ended=e.t; s.agents[IDS.rv].milestones.push('Reviewed '+e.candidate+': no blocking findings'); s.checks['REV-'+e.candidate]={id:'REV-'+e.candidate,suite:'Code review',candidate:e.candidate,status:'Passed',detail:e.note}; s.latest='Review passed on '+e.candidate; break;
     case 'test.started': s.checks[e.check]={id:e.check,suite:e.suite,candidate:e.candidate,status:'Running'}; s.latest=e.suite+' running on '+e.candidate; break;
     case 'test.passed': Object.assign(s.checks[e.check],{status:'Passed',detail:e.passed+' of '+e.total+' passed'}); s.tests+=e.passed; s.latest=e.suite+' passed ('+e.passed+'/'+e.total+')'; break;
     case 'test.failed': Object.assign(s.checks[e.check],{status:'Failed',detail:e.passed+' of '+e.total+' passed',failure:e.failure}); s.tests+=e.passed; s.latest=e.suite+' failed on '+e.candidate; break;
     case 'test.skipped': s.checks[e.check]={id:e.check,suite:e.suite,candidate:e.candidate,status:'Skipped',detail:e.reason}; break;
-    case 'finding.sent': s.findings[e.finding]={id:e.finding,text:e.text,story:e.story,candidate:e.candidate,status:'Sent to '+e.story}; s.stories[e.story].status='Finding received'; s.latest='Finding '+e.finding+' sent to Bea'; break;
+    case 'finding.sent': s.findings[e.finding]={id:e.finding,text:e.text,story:e.story,candidate:e.candidate,status:'Sent to '+e.story}; s.stories[e.story].status='Finding received'; s.jira.subs[e.story]='In progress'; s.latest='Finding '+e.finding+' sent to Bea'; break;
     case 'pr.opened': s.pr={id:e.pr,candidate:e.candidate,status:'Open (draft)',evidence:e.evidence}; s.latest='Pull request '+e.pr+' opened'; break;
     case 'pr.merged': Object.assign(s.pr,{status:'Merged',commit:e.commit,branch:e.branch}); Object.values(s.stories).forEach(x=>x.status='Merged'); s.stage=6; s.latest='Merged to main'; break;
     case 'release.deployed': s.release={id:e.release,environment:e.environment,commit:e.commit,status:'Deployed'}; s.stage=7; s.latest='Deployed to '+e.environment; break;
     case 'deploy.verification_started': s.verify={id:e.check,status:'Running'}; s.latest='Post-deploy check running'; break;
-    case 'deploy.verified': Object.assign(s.verify,{status:'Passed',checks:e.checks}); s.tests+=e.checks.length; s.stage=8; s.done=true; s.latest='Verified in demo environment'; break;
+    case 'deploy.verified': Object.assign(s.verify,{status:'Passed',checks:e.checks}); s.tests+=e.checks.length; s.stage=8; s.latest='Verified in demo environment'; break;
   }
 }
 const blocking=s=>Object.values(s.checks).some(c=>c.candidate===s.current&&c.status==='Failed');
@@ -629,24 +711,29 @@ const pace=e=>e.delay*PACE*(HOLD[e.type]||1);
 function schedule(){clearTimeout(timer); if(!playing)return; const e=nextEv(); if(!e||atGate()){render();return}
   timer=setTimeout(()=>{if(!playing)return; if(step())schedule()},pace(e)/speed)}
 /* The requirement text is fixed at Start: an example as written, or a typed requirement (generic plan) */
-function lockSpec(){const base=SPECS[pickKey];SP=draftText.trim()&&draftText.trim()!==base.text?customSpec(draftText,base):base;script=buildScript(repairPick,SP);S=initState(repairPick);i=0}
+let newBase=null;
+const baseFor=pid=>{const k=PRESETS.find(x=>SPECS[x].project===pid);if(k)return SPECS[k];const p=PROJ.find(x=>x.id===pid);return {project:pid,pkey:p.key,sprint:p.sprint}};
+function blankStory(pid){const x=customSpec('New story',baseFor(pid));x.text='';x.title='New story';return x}
+function newStory(pid){if(started)return;newBase=pid;draftText='';SP=blankStory(pid);script=buildScript(repairPick,SP);S=initState(repairPick);UI.seen.clear();UI.err='';setHash(runKey(SP));render()}
+function lockSpec(){const base=newBase?baseFor(newBase):SPECS[pickKey];SP=newBase||(draftText.trim()&&draftText.trim()!==base.text)?customSpec(draftText,base):base;script=buildScript(repairPick,SP);S=initState(repairPick);i=0}
 /* The artifact viewer runs the page in an about:srcdoc frame where history.replaceState is not allowed:
    fall back to a normal hash change and ignore the hashchange event it causes. */
 let quietHash=null;
 function setHash(h){if(location.hash.slice(1)===h)return;try{history.replaceState(null,'','#'+h)}catch(_){quietHash=h;location.hash=h}}
-function begin(){if(started)return false;lockSpec();started=true;if(location.hash.slice(1)!=='req-'+num(SP))setHash('req-'+num(SP));return true}
-function start(){if(started)return; begin();playing=true;render();schedule()}
+function begin(){if(started)return false;lockSpec();started=true;setHash(runKey(SP));return true}
+function needText(){if(!started&&newBase&&!draftText.trim()){UI.err='Write the story first, then press Start run.';render();return true}return false}
+function start(){if(started||needText())return; begin();playing=true;render();schedule()}
 function togglePause(){if(!started)return; playing=!playing; render(); schedule()}
-function next(){if(!started){begin();playing=false} clearTimeout(timer); step(); schedule()}
+function next(){if(needText())return;if(!started){begin();playing=false} clearTimeout(timer); step(); schedule()}
 function approve(){
   if(!atGate())return; const e=nextEv(); const g=S.gates[e.gate];
   const ev={...e,by:g.role+' (demo user)',at:new Date().toLocaleTimeString('en-GB')};
   apply(S,ev); script[i]=ev; i++; render(); schedule();
 }
-function pick(key){if(started)return;pickKey=key;SP=SPECS[key];draftText=SP.text;script=buildScript(repairPick,SP);S=initState(repairPick);UI.seen.clear();
-  if(location.hash.slice(1)!=='req-'+num(SP))setHash('req-'+num(SP));render()}
+function pick(key){if(started)return;newBase=null;UI.err='';pickKey=key;SP=SPECS[key];draftText=SP.text;script=buildScript(repairPick,SP);S=initState(repairPick);UI.seen.clear();
+  setHash(runKey(SP));render()}
 function reset(){clearTimeout(timer);UI.ev.clear();UI.filter=null;UI.seen.clear();UI.tiles.clear();playing=false;started=false;i=0;repairPick=false;
-  SP=SPECS[pickKey];draftText=SP.text;script=buildScript(false,SP);S=initState(false);render()}
+  if(newBase){SP=blankStory(newBase);draftText=''}else{SP=SPECS[pickKey];draftText=SP.text}script=buildScript(false,SP);S=initState(false);render()}
 function setRepair(v){if(started)return; repairPick=v; script=buildScript(v,SP); S=initState(v); render()}
 /* =========================================================================
    4. RENDERING  (reads state only)
@@ -662,25 +749,29 @@ const mini=(k,gate)=>`<span class="mini">${STAGES.map((x,j)=>`<i class="${j<k?'d
 const simNow=()=>S.applied.length?S.applied.at(-1).t:0;
 const NM=id=>AGENTS[id]?AGENTS[id].name:id;
 const full=id=>NM(id)+' · AI agent';
-const runHash=()=>'req-'+num(SP);
+const runHash=()=>runKey(SP);
 /* UI-only view state (does not affect the simulation) */
 const UI={tiles:new Set(),ev:new Set(),tech:false,filter:null,seen:new Set()};
 
 /* Portfolio sample data: fixed numbers, clearly labelled as sample data */
 const PROJ=[
- {id:'calc',name:'Compound interest calculator',owner:'Demo project',area:'Runnable demo',req:['REQ-101','Compound interest calculator'],stage:-1,tickets:'0 / 0',agents:0,status:'Not started',last:'–',tok:0,spend:0,hist:[0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  reqs:[]},
- {id:'mosaic',name:'Mosaic · CMS Portugal',owner:'Carlos Moset',area:'AI products',req:['REQ-17','Contract end reminders'],stage:3,tickets:'2 / 14',agents:3,status:'Running',last:'2 min ago',tok:12.0e6,spend:63,hist:[6,8,7,9,5,8,10,9,7,11,12,9,10,12],
-  reqs:[['REQ-17','Contract end reminders',3,'Running','contracts'],['REQ-18','Dealer document upload',1,'Running','dealer'],['REQ-19','Vehicle return checklist',-1,'Not started','returns'],['REQ-15','Identity check at onboarding',5,'Waiting for approval'],['REQ-14','QR code on contract documents',8,'Live']]},
- {id:'docs',name:'Document management for CMS',owner:'Arun · Yannick',area:'AI products',req:['REQ-21','Document classification on upload'],stage:2,tickets:'1 / 11',agents:2,status:'Waiting for approval',last:'24 min ago',tok:3.4e6,spend:18,hist:[2,3,1,4,3,2,5,3,2,4,3,1,2,4],
-  reqs:[['REQ-21','Document classification on upload',2,'Waiting for approval'],['REQ-19D','Retention rules per document type',4,'Running'],['REQ-16','Document search',8,'Live']]},
- {id:'harness',name:'AI harness & software factory',owner:'Bernd',area:'AI engineering',req:['REQ-08','Pi Durable checkpoints for runs'],stage:4,tickets:'4 / 15',agents:3,status:'Running',last:'6 min ago',tok:7.3e6,spend:40,hist:[4,5,6,5,4,7,6,5,8,6,7,5,4,6],
-  reqs:[['REQ-08','Pi Durable checkpoints for runs',4,'Running'],['REQ-09','Token tagging per project and agent',3,'Running'],['REQ-06','One Docker container per story',8,'Live']]},
- {id:'bi',name:'Miles BI · data quality checks',owner:'Robbin Veldhuis',area:'Data and BI',req:['REQ-41','Flag stale market input files'],stage:4,tickets:'0 / 6',agents:0,status:'Blocked',last:'1 h ago',tok:2.2e6,spend:12,hist:[1,2,2,3,2,1,3,2,2,3,1,1,2,0],
-  reqs:[['REQ-41','Flag stale market input files',4,'Blocked']]},
- {id:'egala',name:'Egala',owner:'Nicole Enthoven',area:'AI products',req:['REQ-30','First use case: to be defined'],stage:0,tickets:'0 / 0',agents:0,status:'Idle',last:'5 h ago',tok:0.04e6,spend:0,hist:[0,0,1,0,0,1,0,0,0,1,0,0,1,0],
-  reqs:[['REQ-30','First use case: to be defined',0,'Idle']]}];
-const SCOL={'Running':'run','Waiting for approval':'wait','Blocked':'fail','Idle':'idle','Live':'done','Not started':'idle','Run complete':'done','Paused':'run','Ready to run':'idle','Check failed · repairing':'fail'};
+ {id:'calc',key:'CALC',name:'Compound interest calculator',owner:'Demo project',area:'Runnable demo',sprint:'Sprint 3 · 9–20 Dec',req:['CALC-7','Compound interest calculator'],stage:-1,tickets:'0 / 0',agents:0,status:'Not started',last:'–',tok:0,spend:0,hist:[0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  reqs:[['CALC-7','Compound interest calculator',-1,'To do','calc'],['CALC-6','Input validation messages',-1,'To do'],['CALC-5','Show amounts with currency format',8,'Done']],
+  backlog:[['CALC-10','Savings plan with monthly deposits'],['CALC-11','Compare two interest rates'],['CALC-12','Export the result as PDF']],more:0},
+ {id:'mosaic',key:'MOS',name:'Mosaic · CMS Portugal',owner:'Carlos Moset',area:'AI products',sprint:'Sprint 24 · 9–20 Dec',req:['MOS-142','Contract end reminders'],stage:3,tickets:'2 / 14',agents:3,status:'Running',last:'2 min ago',tok:12.0e6,spend:63,hist:[6,8,7,9,5,8,10,9,7,11,12,9,10,12],
+  reqs:[['MOS-136','Contract migration onto the central platform',3,'In progress',null,[['MOS-140','Migration mapping','Done'],['MOS-141','Migration job','In progress']],2],['MOS-131','Identity check at onboarding',5,'Waiting for approval',null,[['MOS-138','Identity check screen','In review'],['MOS-139','ID verification service','In review']]],['MOS-142','Contract end reminders',-1,'To do','contracts'],['MOS-145','Dealer document upload',-1,'To do','dealer'],['MOS-147','Vehicle return checklist',-1,'To do','returns'],['MOS-149','Partner portal login',-1,'To do'],['MOS-120','QR code on contract documents',8,'Done'],['MOS-117','Contract PDF in Portuguese',8,'Done']],
+  backlog:[['MOS-163','Contract renewal offer by email'],['MOS-164','Fleet overview per customer'],['MOS-166','Late payment reminder'],['MOS-170','Dealer commission report'],['MOS-171','Multi-language contract documents']],more:18},
+ {id:'docs',key:'DOC',name:'Document management for CMS',owner:'Arun · Yannick',area:'AI products',sprint:'Sprint 11 · 9–20 Dec',req:['DOC-58','Document classification on upload'],stage:2,tickets:'1 / 11',agents:2,status:'Waiting for approval',last:'24 min ago',tok:3.4e6,spend:18,hist:[2,3,1,4,3,2,5,3,2,4,3,1,2,4],
+  reqs:[['DOC-58','Document classification on upload',2,'Waiting for approval'],['DOC-52','Retention rules per document type',4,'In progress',null,[['DOC-60','Retention rule engine','In progress'],['DOC-61','Retention API','In review']],2],['DOC-62','Document preview in the browser',-1,'To do'],['DOC-44','Document search',8,'Done']],
+  backlog:[['DOC-63','OCR for scanned contracts'],['DOC-64','Duplicate detection'],['DOC-66','Bulk download for audits']],more:7},
+ {id:'harness',key:'HAR',name:'AI harness & software factory',owner:'Bernd',area:'AI engineering',sprint:'Sprint 8 · 9–20 Dec',req:['HAR-33','Pi Durable checkpoints for runs'],stage:4,tickets:'4 / 15',agents:3,status:'Running',last:'6 min ago',tok:7.3e6,spend:40,hist:[4,5,6,5,4,7,6,5,8,6,7,5,4,6],
+  reqs:[['HAR-33','Pi Durable checkpoints for runs',4,'In progress',null,null,1],['HAR-35','Token tagging per project and agent',3,'In progress',null,null,2],['HAR-37','Runner retries with backoff',-1,'To do'],['HAR-29','One Docker container per story',8,'Done']],
+  backlog:[['HAR-38','Kanban board support in the control room'],['HAR-40','Jira connector (read-only)'],['HAR-41','Cost alerts per project']],more:9},
+ {id:'bi',key:'MBI',name:'Miles BI · data quality checks',owner:'Robbin Veldhuis',area:'Data and BI',sprint:'Sprint 15 · 9–20 Dec',req:['MBI-77','Flag stale market input files'],stage:4,tickets:'0 / 6',agents:0,status:'Blocked',last:'1 h ago',tok:2.2e6,spend:12,hist:[1,2,2,3,2,1,3,2,2,3,1,1,2,0],
+  reqs:[['MBI-77','Flag stale market input files',4,'Blocked'],['MBI-79','Load status per market',-1,'To do'],['MBI-74','Daily quality report',8,'Done']],backlog:[['MBI-80','Market file freshness dashboard'],['MBI-81','Alert when a load is late']],more:4},
+ {id:'egala',key:'EGA',name:'Egala',owner:'Nicole Enthoven',area:'AI products',sprint:'Sprint 1 · 9–20 Dec',req:['EGA-3','First use case: to be defined'],stage:0,tickets:'0 / 0',agents:0,status:'Idle',last:'5 h ago',tok:0.04e6,spend:0,hist:[0,0,1,0,0,1,0,0,0,1,0,0,1,0],
+  reqs:[['EGA-3','First use case: to be defined',0,'To do'],['EGA-4','Set up the Egala board and team',8,'Done']],backlog:[['EGA-5','Collect first use cases with the markets']],more:0}];
+const SCOL={'In progress':'run','To do':'idle','Done':'done','In review':'run','Running':'run','Waiting for approval':'wait','Blocked':'fail','Idle':'idle','Live':'done','Not started':'idle','Run complete':'done','Paused':'run','Ready to run':'idle','Check failed · repairing':'fail'};
 function spark(h){const mx=Math.max(1,...h);return `<span class="spark" aria-hidden="true">${h.map(v=>`<i style="height:${Math.max(8,v/mx*100).toFixed(0)}%"></i>`).join('')}</span>`}
 
 function runStatus(){
@@ -696,8 +787,8 @@ function lastPlain(){const e=S.applied.filter(x=>x.type!=='model.call'&&x.type!=
 function nowLine(){const w=activeNames();
   if(S.agents[IDS.abe].attempt>1&&S.agents[IDS.abe].status==='Running')return 'Bea is fixing the mistake. Rita checks again afterwards';
   if(w.includes('Felix')&&w.includes('Bea'))return 'Felix and Bea are building at the same time, each in their own workspace';
-  if(w==='Felix')return 'Felix is finishing the screen';if(w==='Bea')return 'Bea is finishing '+SP.be.short;
-  if(w==='Pia')return 'Pia is planning the work';if(S.agents[IDS.pi].created!=null&&!S.agents[IDS.pi].calls)return 'Pia is reading the request';
+  if(w==='Felix')return S.plan&&!S.plan.parallel?'Felix is building the screen on top of Bea\u2019s finished work':'Felix is finishing the screen';if(w==='Bea')return S.plan&&!S.plan.parallel&&!S.agents[IDS.afe].created?'Bea is building '+SP.be.short+' first; the screen follows':'Bea is finishing '+SP.be.short;
+  if(w==='Pia')return 'Pia is planning the work';if(S.agents[IDS.pi].created!=null&&!S.agents[IDS.pi].calls)return 'Pia is reading the story';
   if(w==='Rita')return 'Rita is checking the work with fresh eyes';if(S.stage===4)return 'Automatic tests are checking the work';
   if(S.stage>=6)return 'Putting the new version in the demo environment';return 'Getting ready'}
 function crumbs(list){$('crumbs').innerHTML=list.map((x,j)=>j<list.length-1?`<a href="#${x[1]}">${esc(x[0])}</a><span>›</span>`:`<b>${esc(x[0])}</b>`).join('')}
@@ -705,6 +796,7 @@ const projOf=id=>PROJ.find(p=>p.id===id);
 
 /* ---------- portfolio and project ---------- */
 function liveRow(p){return SP.project===p.id&&(started||S.applied.length||p.id==='calc')}
+function sprintCell(p){const c=boardCounts(p);return `<span class="spc"><span class="jbar sm"><i style="width:${c.total?c.done/c.total*100:0}%"></i></span><small>${c.done}/${c.total} done · ${esc(p.sprint.split(' · ')[0])}</small></span>`}
 function vPortfolio(){
   crumbs([['Portfolio','portfolio']]);
   const [st,k]=runStatus();const live=projOf(SP.project);
@@ -713,28 +805,25 @@ function vPortfolio(){
   const runTok=Object.values(S.agents).reduce((a,x)=>a+tokens(x),0);
   const totTok=PROJ.reduce((a,p)=>a+p.tok,0)+runTok;const totSp=PROJ.reduce((a,p)=>a+p.spend,0);
   const active=PROJ.filter(p=>liveRow(p)?S.applied.length&&!S.done:['Running','Waiting for approval','Blocked'].includes(p.status)).length;
-  const row=p=>{if(liveRow(p)){return `<tr class="go${S.openGate?' att':''}" data-go="project-${p.id}" tabindex="0"><td><b>${esc(p.name)}</b><small>${esc(p.owner)} · ${esc(p.area)}</small></td><td>${esc(SP.reqId)}<small>${esc(SP.title)}</small></td><td>${S.stage>=0?mini(S.stage,!!S.openGate)+'<small class="stg">'+esc(STAGES[S.stage][0])+'</small>':tag('Not started','idle')}</td><td class="n">${Object.keys(S.stories).length?Object.values(S.stories).filter(x=>['Merged','Patch ready'].includes(x.status)).length+' / '+Object.keys(S.stories).length:'0 / 0'}</td><td class="n"><b class="ag">${activeAgents()}</b>${activeAgents()?`<small>${esc(activeNames())}</small>`:''}</td><td>${tag(st,k)}</td><td>${S.applied.length?'just now':'–'}</td><td class="n">${fT(runTok+p.tok)}${spark(p.hist)}</td><td class="n">${fE(p.spend+Object.keys(AGENTS).reduce((a,id)=>a+spend(id,S.agents[id]),0))}</td></tr>`}
-    return `<tr class="go${['Waiting for approval','Blocked'].includes(p.status)?' att':''}" data-go="project-${p.id}" tabindex="0"><td><b>${esc(p.name)}</b><small>${esc(p.owner)} · ${esc(p.area)}</small></td><td>${esc(p.req[0])}<small>${esc(p.req[1])}</small></td><td>${p.stage>=0?mini(p.stage,p.status==='Waiting for approval')+'<small class="stg">'+esc(STAGES[p.stage][0])+'</small>':tag('Not started','idle')}</td><td class="n">${p.tickets}</td><td class="n"><b class="ag">${p.agents}</b></td><td>${tag(p.status,SCOL[p.status])}</td><td>${esc(p.last)}</td><td class="n">${fT(p.tok)}${spark(p.hist)}</td><td class="n">${fE(p.spend)}</td></tr>`};
+  const row=p=>{if(liveRow(p)){return `<tr class="go${S.openGate?' att':''}" data-go="project-${p.id}" tabindex="0"><td><b>${esc(p.name)}</b><small>${esc(p.owner)} · ${esc(p.area)}</small></td><td>${esc(SP.story)}<small>${esc(SP.title)}</small></td><td>${S.stage>=0?mini(S.stage,!!S.openGate)+'<small class="stg">'+esc(STAGES[S.stage][0])+'</small>':tag('Not started','idle')}</td><td>${sprintCell(p)}</td><td class="n"><b class="ag">${activeAgents()}</b>${activeAgents()?`<small>${esc(activeNames())}</small>`:''}</td><td>${tag(st,k)}</td><td>${S.applied.length?'just now':'–'}</td><td class="n">${fT(runTok+p.tok)}${spark(p.hist)}</td><td class="n">${fE(p.spend+Object.keys(AGENTS).reduce((a,id)=>a+spend(id,S.agents[id]),0))}</td></tr>`}
+    return `<tr class="go${['Waiting for approval','Blocked'].includes(p.status)?' att':''}" data-go="project-${p.id}" tabindex="0"><td><b>${esc(p.name)}</b><small>${esc(p.owner)} · ${esc(p.area)}</small></td><td>${esc(p.req[0])}<small>${esc(p.req[1])}</small></td><td>${p.stage>=0?mini(p.stage,p.status==='Waiting for approval')+'<small class="stg">'+esc(STAGES[p.stage][0])+'</small>':tag('Not started','idle')}</td><td>${sprintCell(p)}</td><td class="n"><b class="ag">${p.agents}</b></td><td>${tag(p.status,SCOL[p.status])}</td><td>${esc(p.last)}</td><td class="n">${fT(p.tok)}${spark(p.hist)}</td><td class="n">${fE(p.spend)}</td></tr>`};
   return `<section class="pg"><div class="ph"><div><h2>Factory portfolio</h2><p class="lead">Every project the software factory is working on. Click a project to drill down. Sample data; token and spend figures are illustrative, not actual spend.</p></div><button class="pri" data-go="${runHash()}">Run a live demo</button></div>
   <div class="kpis"><div><b>${active}</b><span>active projects</span></div><div><b>${statAgents}</b><span>agents working now</span></div><div class="${waiting?'att':''}"><b>${waiting}</b><span>waiting for a person</span></div><div><b>${fT(totTok)}</b><span>tokens this month</span></div><div><b>€${Math.round(totSp)}</b><span>illustrative model spend this month</span></div></div>
-  <div class="tbl"><table><thead><tr><th>Project</th><th>Current requirement</th><th>Stage</th><th class="n">Tickets</th><th class="n">Agents</th><th>Status</th><th>Last activity</th><th class="n">Tokens (month)</th><th class="n">Illustrative spend</th></tr></thead><tbody>
+  <div class="tbl"><table><thead><tr><th>Project</th><th>Current story</th><th>Stage</th><th>Sprint</th><th class="n">Agents</th><th>Status</th><th>Last activity</th><th class="n">Tokens (month)</th><th class="n">Illustrative spend</th></tr></thead><tbody>
   ${PROJ.map(row).join('')}
   </tbody></table></div></section>`;
 }
 function vProject(p){
   crumbs([['Portfolio','portfolio'],[p.name,'project-'+p.id]]);
   const live=SP.project===p.id;const [st,k]=runStatus();
-  const rows=p.reqs.filter(r=>!(live&&r[0]===SP.reqId)).map(r=>{const pre=r[4]&&!started;return `<tr class="${pre?'go':''}" ${pre?`data-pick="${r[4]}" tabindex="0"`:''}><td><b>${esc(r[0])}</b> ${esc(r[1])}${r[4]?'<small>Runnable in the demo</small>':''}</td><td>${r[2]>=0?mini(r[2],r[3]==='Waiting for approval')+'<small class="stg">'+esc(STAGES[r[2]][0])+'</small>':tag('Not started','idle')}</td><td>${tag(r[3],SCOL[r[3]])}</td><td>Sample data</td></tr>`}).join('');
-  const liveRowHtml=live?`<tr class="go" data-go="${runHash()}" tabindex="0"><td><b>${esc(SP.reqId)}</b> ${esc(SP.title)}<small>${esc(SP.run)} · the demo run</small></td><td>${S.stage>=0?mini(S.stage,!!S.openGate)+'<small class="stg">'+esc(STAGES[S.stage][0])+'</small>':tag('Not started','idle')}</td><td>${tag(st,k)}</td><td>${esc(lastPlain()||'Press Run a live demo')}</td></tr>`:'';
   return `<section class="pg"><div class="ph"><div><h2>${esc(p.name)}</h2><p class="lead">${esc(p.owner)} · ${esc(p.area)}${live?' · '+tag(st,k):''}</p></div>${live?`<button class="pri" data-go="${runHash()}">Open the demo run</button>`:''}</div>
   <div class="kpis"><div><b>${live?activeAgents():p.agents}</b><span>agents working now</span></div><div class="${(live?S.openGate:p.status==='Waiting for approval')?'att':''}"><b>${live?(S.openGate?1:0):(p.status==='Waiting for approval'?1:0)}</b><span>waiting for a person</span></div><div><b>${live?S.checkpoints:'–'}</b><span>checkpoints saved by Pi Durable</span></div><div><b>${fT(p.tok+(live?Object.values(S.agents).reduce((a,x)=>a+tokens(x),0):0))}</b><span>tokens this month</span></div></div>
-  <h3 class="sh">Requirements</h3>
-  <div class="tbl"><table><thead><tr><th>Requirement</th><th>Stage</th><th>Status</th><th>Latest</th></tr></thead><tbody>${liveRowHtml}${rows||'<tr><td colspan="4">No requirements yet</td></tr>'}</tbody></table></div>
+  <div class="hint2">${live&&started?`The demo story <b>${esc(SP.story)}</b> is ${esc(reqStatus()[0].toLowerCase())}. <button class="lnk" data-go="${runHash()}">Open its run</button>`:'Choose a user story in the pane on the left to see it. Stories marked "ready for the factory" can be run in the demo.'}</div>
   ${live?`<h3 class="sh">Agents in the demo run</h3>${agentCards()}
   <h3 class="sh">Illustrative model usage in this run</h3>
   <div class="tbl"><table><thead><tr><th>Agent</th><th>Model</th><th class="n">Model calls</th><th class="n">Tokens in</th><th class="n">Tokens out</th><th class="n">Illustrative spend</th></tr></thead><tbody>
   ${Object.keys(AGENTS).filter(k=>S.agents[k].created!=null).map(id=>{const a=S.agents[id];return `<tr class="go" data-go="agent-${id.toLowerCase()}" tabindex="0"><td>${esc(full(id))} <small>${esc(AGENTS[id].role)} · <span class="mono">${id}</span></small></td><td>${esc(AGENTS[id].model)}</td><td class="n">${a.calls}</td><td class="n">${fT(a.tin)}</td><td class="n">${fT(a.tout)}</td><td class="n">${fE(spend(id,a))}</td></tr>`}).join('')||'<tr><td colspan="6">No agents yet</td></tr>'}
-  </tbody></table></div><p class="note">Counts change only when a scripted model call is applied. Spend uses illustrative rates (€3, €6 and €4 per 1M tokens) and is not actual spend.</p>`:`<p class="note" style="margin-top:14px">Sample data to illustrate the portfolio. ${p.reqs.some(r=>r[4])?'Requirements marked "Runnable in the demo" can be run.':''}</p>`}</section>`;
+  </tbody></table></div><p class="note">Counts change only when a scripted model call is applied. Spend uses illustrative rates (€3, €6 and €4 per 1M tokens) and is not actual spend.</p>`:`<p class="note" style="margin-top:14px">Sample data to illustrate the portfolio. ${p.reqs.some(r=>r[4])?'Stories marked "ready for the factory" can be run.':''}</p>`}</section>`;
 }
 function agentCards(){const ids=Object.keys(AGENTS).filter(k=>S.agents[k].created!=null);if(!ids.length)return '<p class="note">No agents yet. They are created as the run reaches each step.</p>';return `<div class="acards">${ids.map(id=>{const A=AGENTS[id],a=S.agents[id];return `<button class="acard" data-go="agent-${id.toLowerCase()}"><span class="r">${esc(A.job)}</span><b>${esc(full(id))}</b><small>${esc(A.role)} · ${esc(A.model)} · <span class="mono">${id}</span></small>${tag(agentState(id)[0],agentState(id)[1])}<small>${esc(agentPlain(id))}</small><small>${fT(tokens(a))} illustrative tokens</small></button>`}).join('')}</div>`}
 
@@ -742,19 +831,19 @@ function agentCards(){const ids=Object.keys(AGENTS).filter(k=>S.agents[k].create
 function counters(){const tok=Object.values(S.agents).reduce((a,x)=>a+tokens(x),0);const sp=Object.keys(AGENTS).reduce((a,id)=>a+spend(id,S.agents[id]),0);
   return `<div class="counters" aria-label="Run counters"><div><b>${mmss(simNow())}</b><span>elapsed (simulated)</span></div><div><b>${activeAgents()}</b><span>agents working</span></div><div><b>${S.tests}</b><span>tests passed</span></div><div><b>${fT(tok)}</b><span>tokens</span></div><div><b>${fE(sp)}</b><span>illustrative model spend</span></div></div>`}
 function reqStatus(){
-  if(!S.req)return ['Waiting to be picked up','idle'];
-  if(S.done)return ['Done · working in the demo environment','done'];
-  if(S.openGate==='GATE-PLAN')return ['Waiting for the product owner','wait'];
-  if(S.openGate==='GATE-MERGE')return ['Waiting for the tech lead','wait'];
-  if(S.stage>=6)return ['Being merged and deployed','run'];
-  if(blocking(S)||(S.agents[IDS.abe].attempt>1&&S.agents[IDS.abe].status==='Running'))return ['Being fixed by Bea','wait'];
-  if(S.stage===4)return ['Being checked by Rita and automatic tests','run'];
-  if(S.stage===3)return ['Being built by '+(S.plan?S.plan.builders:'')+' AI agents','run'];
-  return ['Being planned by Pia','run']}
-function reqBlock(){const [st,k]=reqStatus();const gate=atGate();
-  return `<div class="req"><div class="rq"><label for="reqText" class="kind">REQUIREMENT FROM CONFLUENCE · ${esc(SP.reqId)} · ${esc(SP.title.toUpperCase())}</label>
-   <textarea id="reqText" rows="2" ${started?'readonly':''} aria-describedby="reqHelp">${esc(started?SP.text:draftText)}</textarea>
-   <div class="presets" id="reqHelp">${started?`<small>${esc(SP.source)} · ${esc(projOf(SP.project).name)} · locked until Reset</small>`:`<span class="pl">Examples:</span>${PRESETS.map(k=>`<button class="chipb${pickKey===k&&draftText===SPECS[k].text?' on':''}" data-pick="${k}">${esc(SPECS[k].label)}</button>`).join('')}<small>or write your own</small>`}</div></div>
+  if(!S.req)return ['To do · waiting to be picked up','idle'];
+  if(S.done)return ['Done · verified in the demo environment','done'];
+  if(S.openGate)return ['Waiting for the tech lead','wait'];
+  if(S.stage>=6)return ['In progress · being merged and deployed','run'];
+  if(blocking(S)||(S.agents[IDS.abe].attempt>1&&S.agents[IDS.abe].status==='Running'))return ['In progress · being fixed by Bea','wait'];
+  if(S.stage===4)return ['In progress · being checked','run'];
+  if(S.stage===3)return ['In progress · being built by '+(S.plan?S.plan.builders:'')+' AI agents','run'];
+  return ['In progress · being planned by Pia','run']}
+function reqBlock(){const [st,k]=reqStatus();const gate=atGate();const p=projOf(SP.project);
+    return `<div class="req"><div class="rq"><label for="reqText" class="kind">USER STORY FROM JIRA · ${esc(SP.story)} · ${esc(SP.title.toUpperCase())}</label>
+   <textarea id="reqText" rows="2" ${started?'readonly':''} aria-describedby="reqHelp" placeholder="As a … I want …, so …">${esc(started?SP.text:draftText)}</textarea>
+   <div class="acl"><b>Acceptance criteria</b><ul>${SP.sac.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
+   <div class="presets" id="reqHelp">${started?`<small>${esc(p.name)} · ${esc(SP.sprint)} · epic ${esc(SP.epic)} · locked until Reset</small>`:`<small>${newBase?'Write the new story, then press Start run.':'Pick a story in the sprint list on the left, or use + New story there.'}</small>`}<span class="err" id="reqErr" role="alert">${esc(UI.err)}</span></div></div>
    <div class="rs"><div class="ctl">
     <button class="pri" id="bStart" ${started?'disabled':''}>Start run</button>
     <button id="bPause" ${!started||S.done?'disabled':''}>${playing?'Pause':'Resume'}</button>
@@ -762,9 +851,12 @@ function reqBlock(){const [st,k]=reqStatus();const gate=atGate();
     <button id="bReset">Reset</button>
     <select id="bSpeed" aria-label="Speed"><option value="0.5" ${speed==0.5?'selected':''}>0.5× speed</option><option value="1" ${speed==1?'selected':''}>1× speed</option><option value="2" ${speed==2?'selected':''}>2× speed</option><option value="4" ${speed==4?'selected':''}>4× speed</option><option value="8" ${speed==8?'selected':''}>8× speed</option></select></div>
     <label class="ck2"><input type="checkbox" id="bRepair" ${repairPick?'checked':''} ${started?'disabled':''}> Include a failed test and fix</label>
-    <div class="rst">${tag(st,k)}<button class="lnk" data-ev="reqfull">View full request</button></div></div></div>`}
+    <div class="rst"><span class="jl">Jira</span>${tag(st,k)}<button class="lnk" data-ev="reqfull">View story</button></div></div></div>`}
+function depFlow(){const p=S.plan;if(!p)return '';const nm=k=>S.stories[k]?S.stories[k].kind==='Frontend'?'the screen':SP.be.short:'';
+  return p.parallel?`<div class="seq dep"><span>1 · API contract</span><span>→</span><span>2 · ${esc(IDS.fe)} ${esc(nm(IDS.fe))}  +  ${esc(IDS.be)} ${esc(nm(IDS.be))} <b>in parallel</b></span><span>→</span><span>3 · one pull request</span></div>`
+   :`<div class="seq dep"><span>1 · API contract</span><span>→</span><span>2 · ${esc(p.order[0])} ${esc(nm(p.order[0]))}</span><span>→</span><span>3 · ${esc(p.order[1])} ${esc(nm(p.order[1]))}</span><span>→</span><span>4 · one pull request</span></div>`}
 function storyCards(){const st=Object.values(S.stories);const c=S.plan?`<div class="story contract${appear('st-contract')}"><span class="id">API CONTRACT · ${esc(SP.contract.id)}</span><h4>${esc(SP.contract.endpoint)}</h4><ul><li>Agreed before any code is written</li><li>The screen and ${esc(SP.be.short)} both build against it</li></ul><span class="stag">First · in sequence</span></div>`:'';
-  return `<div class="stories">${c}${st.map((x,j)=>`<div class="story${appear('st-'+x.id)}"><span class="id">TASK ${j+1} · ${esc(x.id)}</span><h4>${esc(x.title)}</h4><ul>${x.ac.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><span class="stag">${x.kind==='Frontend'?'Frontend · React':'Backend · FastAPI'}</span> <button class="lnk sm" data-ev="story:${x.id}">User story</button></div>`).join('')}</div>`}
+  return `<div class="stories">${c}${st.map((x,j)=>`<div class="story${appear('st-'+x.id)}"><span class="id">SUB-TASK ${j+1} · ${esc(x.id)}${S.jira.created?'':' · PROPOSED'}</span><h4>${esc(x.title)}</h4><ul>${x.ac.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><span class="stag">${x.kind==='Frontend'?'Frontend · React':'Backend · FastAPI'}</span> <button class="lnk sm" data-ev="story:${x.id}">Details</button></div>`).join('')}</div>`}
 function checkRows(){const cur=S.current;const want=[['REV-'+cur,'Code review','Rita reviews the code with fresh eyes'],[Object.values(S.checks).find(c=>c.candidate===cur&&c.suite==='API tests')?.id||'API tests','API tests','Automatic tests on '+SP.be.short],[Object.values(S.checks).find(c=>c.candidate===cur&&c.suite==='Browser tests')?.id||'Browser tests','Browser tests','Automatic tests of the screen in a browser']];
   return `<div class="checks">${want.map(([id,suite,plain])=>{const c=S.checks[id];const v=!c?['WAIT','wait']:c.status==='Passed'?['PASS','pass']:c.status==='Failed'?['FAIL','fail']:c.status==='Skipped'?['SKIPPED','wait']:['RUNNING','run'];
     return `<div class="ck${appear('ck-'+(c?id:suite))}"><span class="id">${esc(c?id:suite)}</span><span>${esc(plain)}${c&&c.detail?` <small>· ${esc(c.detail)}</small>`:''}</span><span class="v ${v[1]}">${v[0]}</span></div>`}).join('')}</div>`}
@@ -774,8 +866,8 @@ function stagePanel(){
   const now=`NOW · ${playing?'RUNNING':'PAUSED'}`;
   if(!started&&!S.applied.length)return `<section class="stagep decision empty"><b>Give the factory a requirement</b>Pick one of the examples or write your own, then press Start run. A planner agent reads it and decides how to split the work and how many AI agents are needed. The run stops twice for a person: to approve the plan and to approve the merge.</section>`;
   if(S.openGate==='GATE-PLAN'){const p=S.plan;
-    return wrap('wait','WAITING FOR A PERSON · PRODUCT OWNER','Approve the plan',`Pia\u2019s plan: ${p.tasks} tasks that don\u2019t depend on each other, so they can be built at the same time. First fix how the screen and ${esc(SP.be.short)} talk to each other.`,
-      storyCards(),`<div class="gatebar"><p>Approve the plan? <small>Task 1: the screen. Task 2: ${esc(SP.be.what)}. ${p.builders} builder AI agents, one per task, each in its own workspace. Approving creates them and the tasks in Jira.</small></p><button class="act" id="btnApprove">Approve plan as Product owner</button></div>`)}
+    return wrap('wait','WAITING FOR A PERSON · TECH LEAD','Approve the plan',`Pia split ${esc(SP.story)} into ${p.tasks} sub-tasks. ${esc(p.reason)}`,
+      depFlow()+storyCards(),`<div class="gatebar"><p>Approve the plan? <small>${p.tasks} sub-tasks, built ${p.parallel?'at the same time':'one after the other'} by ${p.builders} builder AI agents, each in its own workspace, and combined into one pull request. Approving creates the sub-tasks in Jira and starts the agents.</small></p><button class="act" id="btnApprove">Approve plan as Tech lead</button></div>`)}
   if(S.openGate==='GATE-MERGE'){const c=S.candidates[S.current];
     return wrap('wait','WAITING FOR A PERSON · TECH LEAD','Approve the merge',`Rita found no problems and all automatic tests passed${S.repair?' after Bea\u2019s fix':''}. Merging does not release anything to production.`,
       flow([['Combined into one version',`${c.id} · 2 tasks · base commit ${c.base} (simulated)`,1],['All checks passed',Object.values(S.checks).filter(x=>x.candidate===c.id).map(x=>x.suite==='Code review'?'Code review: no blocking findings':x.suite+' '+(x.detail||'').replace(' passed','')).join(' · '),1],['Pull request '+S.pr.id+' (simulated)','Evidence attached: review result and test reports',1]]),
@@ -790,22 +882,22 @@ function stagePanel(){
     if(blocking(S))return wrap('fail','RESULT · CHECK FAILED · MERGE BLOCKED',esc(SP.repair.headline),`${esc(SP.repair.explain)} ${f?'Bea is fixing it, then Rita checks again.':'Sending it back to Bea.'} Nothing can be merged until then.`,body);
     return wrap('',now,fixed?'Rita and the automatic tests are checking again':'Bea is fixing the mistake','The agent that wrote the code never checks its own work. The fix is checked the same way as the first version.',body)}
   if(S.stage===4)return wrap('',now,'Rita and the automatic tests are checking','A different agent reviews the work and the tests run on their own. The agent that wrote the code never checks its own work.',checkRows());
-  if(S.stage===3){const ws=Object.values(S.stories);const seq=!S.agents[IDS.afe].created?1:ws.every(x=>x.status==='Patch ready')?3:2;
+  if(S.stage===3){const ws=Object.values(S.stories);const par=S.plan.parallel;const seq=par?(!S.agents[IDS.afe].created?1:ws.every(x=>x.status==='Patch ready')?3:2):(!S.agents[IDS.abe].created?1:S.agents[IDS.afe].created?3:2);
     const bar=(id,ag)=>{const a=S.agents[ag],st=S.stories[id];const ev=S.applied.filter(e=>e.agent===ag&&['ticket.started','ticket.progress','ticket.patch_ready'].includes(e.type)).length;const pct=Math.min(100,ev/4*100);
-      return `<div class="task"><div class="th2"><span class="id">${esc(id)}</span><b>${esc(st.title)}</b>${tag(a.created==null?'Waiting':st.status==='Patch ready'?'Handed over':'Being built by '+NM(ag),a.created==null?'idle':st.status==='Patch ready'?'done':'run')}</div><div class="bar"><i style="width:${pct}%"></i></div><small>${a.created==null?'Starts after the API contract is fixed':st.status==='Patch ready'?(st.files||0)+' files changed · self-tests passed · handed to the runner':esc(agentPlain(ag))}</small></div>`};
-    return wrap('',now,esc(nowLine()),'First the API contract is fixed. Then the runner starts one container per task, each with its own harness and workspace.',
-      `<div class="seq"><span class="${seq===1?'on':''}">1 · API contract</span><span>→</span><span class="${seq===2?'on':''}">2 · Screen and ${esc(SP.be.short)} in parallel</span><span>→</span><span class="${seq===3?'on':''}">3 · Self-tests and hand-over</span></div>${bar(IDS.fe,IDS.afe)}${bar(IDS.be,IDS.abe)}`)}
-  if(S.stage>=1&&S.agents[IDS.pi].calls)return wrap('',now,S.plan?'Pia\u2019s plan is ready':'Pia is planning','Pia breaks the requirement into tasks, adds the checks each one must pass and decides what can be built at the same time.',Object.keys(S.stories).length?storyCards():'<p class="note">Reading the requirement and the existing code base…</p>');
-  return wrap('',now,'Requirement received','Taken from '+esc(SP.source)+'.',`<div class="stories"><div class="story contract"><span class="id">${esc(SP.reqId)} · CONFLUENCE</span><h4>${esc(SP.text)}</h4><span class="stag">Source</span></div></div>`);
+      return `<div class="task"><div class="th2"><span class="id">${esc(id)}</span><b>${esc(st.title)}</b>${tag(a.created==null?'Waiting':st.status==='Patch ready'?'Handed over':'Being built by '+NM(ag),a.created==null?'idle':st.status==='Patch ready'?'done':'run')}</div><div class="bar"><i style="width:${pct}%"></i></div><small>${a.created==null?(S.plan.parallel?'Starts after the API contract is fixed':'Starts when Bea\u2019s '+esc(SP.be.short.replace(/^the /,''))+' is finished'):st.status==='Patch ready'?(st.files||0)+' files changed · self-tests passed · handed to the runner':esc(agentPlain(ag))}</small></div>`};
+    return wrap('',now,esc(nowLine()),S.plan.parallel?'First the API contract is fixed. Then the runner starts one container per sub-task, each with its own harness and workspace.':'First the API contract is fixed. '+esc(S.plan.reason)+' Each agent gets its own container, harness and workspace.',
+      (par?`<div class="seq"><span class="${seq===1?'on':''}">1 · API contract</span><span>→</span><span class="${seq===2?'on':''}">2 · Screen and ${esc(SP.be.short)} in parallel</span><span>→</span><span class="${seq===3?'on':''}">3 · Self-tests and hand-over</span></div>${bar(IDS.fe,IDS.afe)}${bar(IDS.be,IDS.abe)}`:`<div class="seq"><span class="${seq===1?'on':''}">1 · API contract</span><span>→</span><span class="${seq===2?'on':''}">2 · ${esc(SP.be.short[0].toUpperCase()+SP.be.short.slice(1))} (Bea)</span><span>→</span><span class="${seq===3?'on':''}">3 · The screen (Felix)</span></div>${bar(IDS.be,IDS.abe)}${bar(IDS.fe,IDS.afe)}`))}
+  if(S.stage>=1&&S.agents[IDS.pi].calls)return wrap('',now,S.plan?'Pia\u2019s plan is ready':'Pia is planning','Pia splits the user story into sub-tasks, adds the checks each one must pass and decides what can be built at the same time and what must wait.',Object.keys(S.stories).length?depFlow()+storyCards():'<p class="note">Reading the story, its epic and the existing code base…</p>');
+  return wrap('',now,'Story picked up from the sprint',esc(SP.story)+' moved to In progress in Jira. '+esc(SP.sprint)+' · epic '+esc(SP.epic)+'.',`<div class="stories"><div class="story contract"><span class="id">${esc(SP.story)} · USER STORY</span><h4>${esc(SP.text)}</h4><ul>${SP.sac.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><span class="stag">In progress</span></div></div>`);
 }
 
 /* ---------- agent tiles ---------- */
 function agentPlain(id){
   const a=S.agents[id],st=S.stories[AGENTS[id].story];
-  if(id===IDS.pi){const n=Object.keys(S.stories).length;if(a.status==='Done')return 'Split the request into '+S.plan.tasks+' tasks that can be built at the same time';
-    if(S.plan)return 'Plan ready: '+S.plan.tasks+' tasks, '+S.plan.builders+' builder agents in parallel';
-    if(a.status==='Running')return n?'Planning\u2026 '+n+' task'+(n>1?'s':'')+' so far':'Reading the request and planning the work';
-    return S.req?'About to plan the work':'Waiting for a request'}
+  if(id===IDS.pi){const n=Object.keys(S.stories).length;if(a.status==='Done')return 'Split '+SP.story+' into '+S.plan.tasks+' sub-tasks, built '+(S.plan.parallel?'at the same time':'one after the other');
+    if(S.plan)return 'Plan ready: '+S.plan.tasks+' sub-tasks, '+S.plan.builders+' builder agents '+(S.plan.parallel?'in parallel':'in sequence');
+    if(a.status==='Running')return n?'Planning\u2026 '+n+' sub-task'+(n>1?'s':'')+' so far':'Reading the story and planning the work';
+    return S.req?'About to plan the work':'Waiting for a story'}
   if(id===IDS.rv){if(a.status==='Running')return 'Checking Felix\u2019s and Bea\u2019s work with fresh eyes';
     if(a.status==='Done')return blocking(S)?'Found no problems in the code; the automatic tests then found a mistake':'Checked the work and found no problems';
     return 'Getting ready to check the work'}
@@ -838,36 +930,37 @@ function agentTile(id,anyActive){
   return `<div class="tile ${cls}${dim}${open?' open':''}${appear(id)}" id="tile-${id}"><button class="th" data-tile="${id}" aria-expanded="${open}"><span class="av" aria-hidden="true">${A.ini}</span><span class="nm">${esc(A.name)}<small>AI agent</small>${nw?'<span class="new">New</span>':''}</span><span class="job">${esc(A.job)}</span>${tag(lbl,k)}<span class="chev" aria-hidden="true">${open?'▲':'▼'}</span></button>
   <div class="tnow">${esc(agentPlain(id))}<div class="meta">${dots(id)}${el?`<span>${el} (simulated)</span>`:''}</div></div>
   ${open?`<div class="tech"><div class="tw"><h4>What ${esc(A.name)} is ${id===IDS.pi?'planning':id===IDS.rv?'checking':'building'}</h4>${term(id,14)}</div><div><h4>Technical details</h4><dl class="kv"><dt>Agent ID</dt><dd class="mono">${id}</dd><dt>Role</dt><dd>${esc(A.role)}</dd><dt>Model</dt><dd>${esc(A.model)}</dd>${story?`<dt>Task</dt><dd><span class="mono">${story.id}</span> · ${esc(story.title)}</dd>`:''}<dt>Harness</dt><dd class="mono">${esc(A.harness)}</dd>${a.container?`<dt>Container</dt><dd class="mono">${esc(a.container)}</dd><dt>Worktree</dt><dd class="mono">${esc(a.worktree)}</dd><dt>Base commit</dt><dd class="mono">${esc(a.base)} (simulated)</dd>`:''}${a.attempt>1?`<dt>Attempt</dt><dd>${a.attempt} · repair of FND-1</dd>`:''}<dt>Tokens</dt><dd>${fT(a.tin)} in · ${fT(a.tout)} out · ${a.calls} model call${a.calls===1?'':'s'}</dd><dt>Model spend</dt><dd>${fE(spend(id,a))} (illustrative)</dd></dl></div>
-   <div><h4>Milestones</h4>${a.milestones.length?`<ul class="ms">${a.milestones.map((m,j)=>`<li class="${j===a.milestones.length-1&&a.status==='Running'?'now':''}">${esc(m)}</li>`).join('')}</ul>`:'<p class="note">None yet</p>'}${story?`<h4 style="margin-top:12px">User story</h4><p style="margin:0;font-size:.9rem">${esc(story.us)}</p><h4 style="margin-top:12px">Acceptance criteria</h4><ul class="ms">${story.ac.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
+   <div><h4>Milestones</h4>${a.milestones.length?`<ul class="ms">${a.milestones.map((m,j)=>`<li class="${j===a.milestones.length-1&&a.status==='Running'?'now':''}">${esc(m)}</li>`).join('')}</ul>`:'<p class="note">None yet</p>'}${story?`<h4 style="margin-top:12px">Sub-task</h4><p style="margin:0;font-size:.9rem">${esc(story.us)}</p><h4 style="margin-top:12px">Acceptance criteria</h4><ul class="ms">${story.ac.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
    <div class="acts"><button data-filter="${id}">Show only ${esc(A.name)}\u2019s activity</button><button data-go="agent-${id.toLowerCase()}">Full details</button></div></div>`:''}</div>`}
-function personTile(gid,role,job){
-  const g=S.gates[gid],key='person-'+gid,open=UI.tiles.has(key);
-  const waiting=g&&g.status==='Waiting',done=g&&g.status==='Approved';
+function personTile(){
+  const gp=S.gates['GATE-PLAN'],gm=S.gates['GATE-MERGE'],key='person-TL',open=UI.tiles.has(key);
+  const waiting=S.openGate&&S.gates[S.openGate].role==='Tech lead';
   const cls=waiting?'wait':'';const anyActive=Object.keys(AGENTS).some(id=>agentState(id)[2])||S.openGate;
   const dim=!open&&!waiting&&anyActive?' dim':'';
-  const lbl=waiting?['Your decision','wait']:done?['Approved','done']:['Later','idle'];
-  const now=waiting?(gid==='GATE-PLAN'?'Please look at Pia\u2019s plan and approve it':'Please look at the result and approve the merge'):done?'Approved at '+g.at:(gid==='GATE-PLAN'?'Approves Pia\u2019s plan before anything is built':'Approves the merge after Rita and the tests');
-  return `<div class="tile ${cls}${dim}${open?' open':''}${appear(key)}" id="tile-${key}"><button class="th" data-tile="${key}" aria-expanded="${open}"><span class="av p" aria-hidden="true">${gid==='GATE-PLAN'?'PO':'TL'}</span><span class="nm">${esc(role)}<small>Person</small></span><span class="job">${esc(job)}</span>${tag(lbl[0],lbl[1])}<span class="chev" aria-hidden="true">${open?'▲':'▼'}</span></button>
+  const lbl=waiting?['Your decision','wait']:gm&&gm.status==='Approved'?['Approved','done']:gp&&gp.status==='Approved'?['Plan approved','done']:['Later','idle'];
+  const now=waiting?(S.openGate==='GATE-PLAN'?'Please look at Pia\u2019s plan and approve it':'Please look at the result and approve the merge'):gm&&gm.status==='Approved'?'Approved the plan at '+gp.at+' and the merge at '+gm.at:gp&&gp.status==='Approved'?'Approved the plan at '+gp.at+'. Approves the merge later':'Approves the plan and the merge';
+  const row=(g,id,what)=>`<dt>${what}</dt><dd>${g?(g.by?esc(g.by)+' · '+esc(g.at):esc(g.status)):'Not opened yet'} <span class="mono">${id}</span></dd>`;
+  return `<div class="tile ${cls}${dim}${open?' open':''}${appear(key)}" id="tile-${key}"><button class="th" data-tile="${key}" aria-expanded="${open}"><span class="av p" aria-hidden="true">TL</span><span class="nm">Tech lead<small>Person</small></span><span class="job">Approves the plan and the merge</span>${tag(lbl[0],lbl[1])}<span class="chev" aria-hidden="true">${open?'▲':'▼'}</span></button>
   <div class="tnow">${esc(now)}</div>
-  ${open?`<div class="tech"><div><h4>Technical details</h4><dl class="kv"><dt>Gate</dt><dd class="mono">${gid}</dd><dt>Role</dt><dd>${esc(role)}</dd><dt>Status</dt><dd>${g?esc(g.status):'Not opened yet'}</dd>${g?`<dt>Opened</dt><dd>${tt(g.openedT)}</dd>`:''}<dt>Approved by / at</dt><dd>${g&&g.by?esc(g.by)+' · '+esc(g.at):'–'}</dd></dl></div><div><h4>What this approves</h4><p class="note" style="font-size:.9rem">${gid==='GATE-PLAN'?`Stories ${IDS.fe} and ${IDS.be} with their acceptance criteria. Approval freezes the API contract and lets the runner start both agents.`:'Pull request PR-SIM-42 (simulated) with review and test evidence. Merge does not release to production.'}</p></div></div>`:''}</div>`}
+  ${open?`<div class="tech"><div><h4>Approvals</h4><dl class="kv">${row(gp,'GATE-PLAN','Plan')}${row(gm,'GATE-MERGE','Merge')}</dl></div><div><h4>Why the tech lead</h4><p class="note" style="font-size:.9rem">The product owner decided what to build by putting ${esc(SP.story)} in the sprint. How it is built (sub-tasks, order, agents, pull request) is a development decision. Merging does not release to production.</p></div></div>`:''}</div>`}
 function isNew(id,t){return t!=null&&simNow()-t<=6}
 function appear(key){if(UI.seen.has(key))return '';UI.seen.add(key);return ' appear'}
 function visibleTiles(){const v=[];const ag=id=>S.agents[id].created!=null;
-  if(ag(IDS.pi))v.push(IDS.pi); if(S.gates['GATE-PLAN'])v.push('person-GATE-PLAN');
-  if(ag(IDS.afe))v.push(IDS.afe); if(ag(IDS.abe))v.push(IDS.abe); if(ag(IDS.rv))v.push(IDS.rv);
-  if(S.gates['GATE-MERGE'])v.push('person-GATE-MERGE'); return v}
+  if(ag(IDS.pi))v.push(IDS.pi); if(S.gates['GATE-PLAN'])v.push('person-TL');
+  const b=[IDS.afe,IDS.abe].filter(ag).sort((x,y)=>S.agents[x].created-S.agents[y].created);v.push(...b); if(ag(IDS.rv))v.push(IDS.rv); return v}
 function nextHint(){const v=visibleTiles();
-  if(!v.length)return 'No agents yet. The first one joins when the request is picked up.';
+  if(!v.length)return 'No agents yet. The first one joins when the story is picked up.';
   if(S.done)return '';
   if(S.gates['GATE-MERGE'])return S.gates['GATE-MERGE'].status==='Waiting'?'':'Next: the new version goes to the demo environment and is checked there';
   if(v.includes(IDS.rv))return 'Next: the tech lead approves the merge once Rita and the automatic tests are happy';
-  if(v.includes(IDS.afe))return 'Next: an independent reviewer checks the work when the builders finish';
-  if(S.gates['GATE-PLAN'])return S.gates['GATE-PLAN'].status==='Waiting'?'Next: once the plan is approved, the runner creates '+S.plan.builders+' builder agents':'Next: the runner creates '+S.plan.builders+' builder agents';
-  return 'Next: the product owner approves Pia\u2019s plan'}
+  if(S.plan&&!S.plan.parallel&&v.includes(IDS.abe)&&!v.includes(IDS.afe))return 'Next: the runner creates a frontend agent for the screen when Bea\u2019s part is finished';
+  if(v.includes(IDS.afe)||v.includes(IDS.abe))return 'Next: an independent reviewer checks the work when the builders finish';
+  if(S.gates['GATE-PLAN'])return S.gates['GATE-PLAN'].status==='Waiting'?'Next: once the plan is approved, the runner creates '+S.plan.builders+' builder agents':'Next: the runner creates the builder agents';
+  return 'Next: the tech lead approves Pia\u2019s plan'}
 function crew(){
   const anyActive=Object.keys(AGENTS).some(id=>agentState(id)[2])||!!S.openGate;
   const vis=visibleTiles();const allOpen=vis.length&&vis.every(x=>UI.tiles.has(x));const h=nextHint();
-  const T={'person-GATE-PLAN':()=>personTile('GATE-PLAN','Product owner','Approves the plan'),'person-GATE-MERGE':()=>personTile('GATE-MERGE','Tech lead','Approves the merge')};
+  const T={'person-TL':()=>personTile()};
   return `<div class="crewx"><div class="crewh"><h3>Who is working on it</h3>${vis.length?`<button id="bTiles">${allOpen?'Collapse all':'Expand all'}</button>`:''}</div>${vis.length?`<div class="tiles">${vis.map(k=>T[k]?T[k]():agentTile(k,anyActive)).join('')}</div>`:''}${h?`<p class="hint">${esc(h)}</p>`:''}</div>`}
 
 /* ---------- live activity (dark log) ---------- */
@@ -884,7 +977,7 @@ function techLines(e){
 function feed(){
   let list=S.applied.filter(e=>e.type!=='model.call'&&e.type!=='checkpoint.saved');
   if(UI.filter)list=list.filter(e=>e.agent===UI.filter||(UI.filter===IDS.abe&&e.story===IDS.be)||(UI.filter===IDS.afe&&e.story===IDS.fe));
-  const who=e=>{const d=describe(e);if(d.who&&d.who.startsWith('AG'))return [NM(d.who),'w-'+AGENTS[d.who].ini.toLowerCase()];if(d.who==='person')return [e.gate==='GATE-PLAN'?'Product owner':'Tech lead','w-h'];if(e.type.startsWith('test.'))return ['Tests','w-t'];return ['Factory','w-s']};
+  const who=e=>{const d=describe(e);if(d.who&&d.who.startsWith('AG'))return [NM(d.who),'w-'+AGENTS[d.who].ini.toLowerCase()];if(d.who==='person')return ['Tech lead','w-h'];if(d.who==='jira')return ['Jira','w-j'];if(e.type.startsWith('test.'))return ['Tests','w-t'];return ['Factory','w-s']};
   return `<aside class="feed" aria-label="Live activity"><div class="feedh"><h3>Live activity</h3><label class="sw"><input type="checkbox" id="bTech" ${UI.tech?'checked':''}> Technical details</label></div>
   <div class="durable"><b id="ckpt">${S.checkpoints}</b>checkpoint${S.checkpoints===1?'':'s'} saved by Pi Durable · progress is recovered if a run stops, no step runs twice</div>
   ${UI.filter?`<div class="filt"><span>Showing only ${esc(NM(UI.filter))}\u2019s activity</span><button data-filter="">Show everyone</button></div>`:''}
@@ -895,16 +988,18 @@ function describe(e){
   if(!e)return {text:''};
   const ag=e.agent;
   switch(e.type){
-    case 'requirement.imported':return {text:'A new request arrived from Confluence: '+e.title,chips:[[e.requirement,'req']]};
+    case 'story.picked_up':return {text:'Picked up '+e.issue+' from '+e.sprint+': '+e.title+'. Jira status: In progress',who:'jira',chips:[[e.issue,'reqfull']]};
+    case 'jira.subtasks_created':return {text:'Created '+e.subtasks.length+' sub-tasks under '+e.parent+': '+e.subtasks.join(', '),who:'jira'};
+    case 'jira.status_changed':return {text:e.issues.join(', ')+' moved to '+e.to+' ('+e.reason.toLowerCase()+')',who:'jira',cls:'good'};
     case 'model.call':return {text:NM(ag)+' used the AI model',who:ag};
-    case 'agent.created':return {text:ag===IDS.pi?'The runner created Pia, the planner AI agent, to read the request and plan the work':'The runner created Rita, an AI agent, to check the work with fresh eyes',who:ag};
-    case 'plan.ready':return {text:'Pia\u2019s plan is ready: '+e.tasks+' tasks that don\u2019t depend on each other, so '+e.builders+' AI agents can build them at the same time',who:IDS.pi,cls:'good'};
-    case 'plan.story_drafted':return {text:'Pia planned '+(e.kind==='Frontend'?'task 1: the screen':'task 2: '+SP.be.what),who:IDS.pi,chips:[[e.story,'story:'+e.story]]};
+    case 'agent.created':return {text:ag===IDS.pi?'The runner created Pia, the planner AI agent, to split the story into sub-tasks':'The runner created Rita, an AI agent, to check the work with fresh eyes',who:ag};
+    case 'plan.ready':return {text:e.parallel?'Pia\u2019s plan is ready: '+e.subtasks+' sub-tasks that don\u2019t depend on each other, so '+e.builders+' AI agents can build them at the same time, in one pull request':'Pia\u2019s plan is ready: '+e.subtasks+' sub-tasks built one after the other, because the screen needs '+SP.be.short+' first. One pull request',who:IDS.pi,cls:'good'};
+    case 'plan.subtask_drafted':return {text:'Pia proposed sub-task '+e.subtask+': '+(e.kind==='Frontend'?'the screen':SP.be.what),who:IDS.pi,chips:[[e.subtask,'story:'+e.subtask]]};
     case 'checkpoint.saved':return {text:'Progress saved: '+e.label};
-    case 'gate.opened':return {text:e.gate==='GATE-PLAN'?'Waiting for the product owner to approve the plan':'Waiting for the tech lead to approve the merge',cls:'gate',who:'person'};
-    case 'gate.approved':return {text:(e.gate==='GATE-PLAN'?'The product owner approved the plan':'The tech lead approved the merge')+' at '+e.at,cls:'gate good',who:'person',chips:[[e.gate,'gate:'+e.gate]]};
+    case 'gate.opened':return {text:e.gate==='GATE-PLAN'?'Waiting for the tech lead to approve the plan':'Waiting for the tech lead to approve the merge',cls:'gate',who:'person'};
+    case 'gate.approved':return {text:(e.gate==='GATE-PLAN'?'The tech lead approved the plan':'The tech lead approved the merge')+' at '+e.at,cls:'gate good',who:'person',chips:[[e.gate,'gate:'+e.gate]]};
     case 'contract.frozen':return {text:'Fixed how the screen and '+SP.be.short+' will talk to each other, before anyone starts building',chips:[[e.contract,'contract']]};
-    case 'ticket.started':return {text:e.attempt>1?'Bea started fixing the mistake in the same workspace':ag===IDS.afe?'The runner created Felix, an AI agent, for task 1 (the screen), in his own workspace':'The runner created Bea, an AI agent, for task 2 ('+SP.be.short+'), in her own workspace',who:ag,chips:[[e.story,'story:'+e.story],[e.container,'agent:'+ag]]};
+    case 'ticket.started':return {text:e.attempt>1?'Bea started fixing the mistake in the same workspace':ag===IDS.afe?'The runner created Felix, an AI agent, for sub-task '+e.story+' (the screen), in his own workspace':'The runner created Bea, an AI agent, for sub-task '+e.story+' ('+SP.be.short+'), in her own workspace',who:ag,chips:[[e.story,'story:'+e.story],[e.container,'agent:'+ag]]};
     case 'ticket.progress':return {text:e.plain||NM(ag)+': '+e.milestone,who:ag};
     case 'ticket.patch_ready':return {text:ag===IDS.afe?'Felix finished the screen':e.patch==='PATCH-BE-2'?'Bea finished the fix':'Bea finished '+SP.be.short,who:ag,chips:[[e.patch,'story:'+e.story]]};
     case 'candidate.created':return {text:e.candidate==='CAND-1'?'Felix\u2019s and Bea\u2019s work was put together into one version':'The fixed version was put together',chips:[[e.candidate,'cand:'+e.candidate]]};
@@ -914,7 +1009,7 @@ function describe(e){
     case 'test.failed':return {text:SP.repair.plainFail+' Nothing can be merged.',cls:'bad',chips:[[e.check,'check:'+e.check]]};
     case 'test.skipped':return {text:'Screen tests wait until '+SP.be.short+' is fixed',cls:'bad'};
     case 'finding.sent':return {text:'The mistake was sent back to Bea to fix',cls:'bad',who:IDS.abe,chips:[[e.finding,'finding:'+e.finding],[e.story,'story:'+e.story]]};
-    case 'pr.opened':return {text:'The finished work was packaged for approval, with all check results attached',chips:[[e.pr+' (simulated)','pr']]};
+    case 'pr.opened':return {text:'The finished work was packaged as one pull request for '+e.story+', with all check results attached',chips:[[e.pr+' (simulated)','pr']]};
     case 'pr.merged':return {text:'The work was merged into the main product',cls:'good',chips:[[e.pr,'pr']]};
     case 'release.deployed':return {text:'The new version was put into the demo environment automatically',chips:[[e.release+' (simulated)','release']]};
     case 'deploy.verification_started':return {text:'Checking that it works in the demo environment'};
@@ -929,7 +1024,7 @@ function evidence(){
   const ckTag=c=>c.status==='Passed'?tag('Passed','done'):c.status==='Failed'?tag('Failed','fail'):c.status==='Skipped'?tag('Skipped','idle'):tag('Running','run');
   const allPass=cur&&checks.length>=3&&checks.every(c=>c.status==='Passed');
   return `<div class="ev"><h3>Evidence</h3><div class="evr">
-   ${box(st.length,'story:'+IDS.fe,'Tasks','User stories, acceptance criteria',st.length?tag(st.length+' tasks','run'):'')}
+   ${box(st.length,'story:'+IDS.fe,'Sub-tasks','Jira sub-tasks, acceptance criteria',st.length?tag(st.length+' sub-tasks','run'):'')}
    ${box(S.contract,'contract','API contract',S.contract?S.contract.id+' · frozen':'Frozen after plan approval')}
    ${box(cur,'cand:'+cur,'Candidate',cur||'After the builders finish')}
    ${checks.map(c=>box(true,'check:'+c.id,c.suite,c.id+' on '+c.candidate,ckTag(c))).join('')||box(false,'','Review and tests','After the candidate is built')}
@@ -940,20 +1035,65 @@ function evidence(){
   </div>
   <div class="mergebox ${cur&&!allPass&&blocking(S)?'block':''}">${!cur?'Merge: not available until a candidate exists.':blocking(S)?'Merge blocked: a required check failed on '+cur+'.':allPass?(S.pr&&S.pr.status==='Merged'?'Merged to main. Deployment runs separately.':'All required checks passed on '+cur+'. Merge needs the tech lead\u2019s approval.'):'Merge not available until review, API tests and browser tests pass.'}</div></div>`;
 }
+/* ---------- Project pane (left, inside a project): this project's Jira board ---------- */
+UI.tree={open:true,view:'sprint',exp:new Set()};UI.err='';
+const ICON={'To do':['s-todo',''],'In progress':['s-prog','●'],'In review':['s-rev','◐'],'Done':['s-done','✓'],'Waiting for approval':['s-wait','!'],'Blocked':['s-block','!'],'Finding':['s-find','!']};
+const ji=st=>{const x=ICON[st]||ICON['To do'];return `<span class="ji ${x[0]}" aria-label="${esc(st)}">${x[1]}</span>`};
+const GROUPS=[['In progress',['In progress','In review']],['Waiting for a person',['Waiting for approval','Blocked']],['To do',['To do']],['Done',['Done']]];
+function liveStoryStatus(){if(!S.req)return 'To do';if(S.jira.story==='Done')return 'Done';if(S.openGate)return 'Waiting for approval';return 'In progress'}
+function boardStories(p){const live=SP.project===p.id;const rows=p.reqs.map(r=>({key:r[0],title:r[1],stage:r[2],status:r[3],pick:r[4],subs:r[5],agents:r[6]||0,live:live&&r[0]===SP.story}));
+  if(live&&!rows.some(r=>r.live))rows.push({key:SP.story,title:SP.key==='custom'&&!started?'New story':SP.title,status:'To do',live:true,agents:0});
+  rows.forEach(r=>{if(r.live){r.status=liveStoryStatus();r.title=SP.key==='custom'&&!started?'New story':SP.title}});return rows}
+function boardCounts(p){const rows=boardStories(p);const live=SP.project===p.id&&S.applied.length;
+  return {working:live?activeAgents()+rows.filter(r=>!r.live&&r.status==='In progress').reduce((a,r)=>a+r.agents,0):p.agents,waiting:rows.filter(r=>['Waiting for approval','Blocked'].includes(r.status)).length,done:rows.filter(r=>r.status==='Done').length,total:rows.length}}
+function liveAgentsOn(key){return Object.keys(AGENTS).filter(id=>S.agents[id].status==='Running'&&(AGENTS[id].story===key||(id===IDS.pi&&key===IDS.req)||(id===IDS.rv&&key===IDS.req)))}
+function storyNode(p,r){
+  const selected=r.live?route.startsWith('run-'):route==='story-'+r.key;
+  const open=r.live?true:UI.tree.exp.has('s-'+r.key);
+  const act=r.live?`data-go="${runHash()}"`:r.pick&&!started?`data-pick="${r.pick}"`:`data-go="story-${r.key}"`;
+  let avs='';if(r.live){const a=Object.keys(AGENTS).filter(id=>S.agents[id].status==='Running').map(id=>`<span class="ja on">${AGENTS[id].ini}</span>`).join('');avs=a+(S.openGate?'<span class="ja on p">TL</span>':'')}
+  else if(r.status==='In progress'&&r.agents)avs=`<span class="jai">${r.agents} AI</span>`;
+  let kids='';
+  if(r.live){if(S.jira.created)kids=S.plan.order.map(k=>{const st=S.stories[k];const f=st&&st.status==='Finding received';const ag=k===IDS.fe?IDS.afe:IDS.abe;const run=S.agents[ag].status==='Running';
+      return `<button class="tn l3${run?' cur':''}${appear('jt-'+k)}" data-ev="story:${k}">${ji(f?'Finding':S.jira.subs[k])}<span class="k">${esc(k)}</span><span class="tt">${esc(st.kind==='Frontend'?'The screen':SP.be.short[0].toUpperCase()+SP.be.short.slice(1))}</span>${S.agents[ag].created!=null?`<span class="ja${run?' on':''}">${AGENTS[ag].ini}</span>`:''}</button>`}).join('');
+    else if(S.plan)kids=`<div class="tn l3 note2">${S.plan.tasks} sub-tasks proposed · waiting for the tech lead</div>`;
+    else if(S.agents[IDS.pi].calls)kids=`<div class="tn l3 note2">Pia is splitting the story into sub-tasks…</div>`}
+  else if(r.subs&&open)kids=r.subs.map(x=>`<div class="tn l3">${ji(x[2])}<span class="k">${esc(x[0])}</span><span class="tt">${esc(x[1])}</span></div>`).join('');
+  const caret=!r.live&&r.subs?`<span class="car" data-texp="s-${r.key}" aria-label="Show sub-tasks">${open?'▾':'▸'}</span>`:'<span class="car"></span>';
+  return `<div class="tg"><button class="tn l2${r.live?' live':''}${selected?' sel':''}" ${act}>${caret}${ji(r.status)}<span class="k">${esc(r.key)}</span><span class="tt">${esc(r.title)}${r.pick&&!r.live&&!started?'<small class="rdy">ready for the factory</small>':''}${r.live&&!started?'<small class="rdy">demo story · runnable</small>':''}</span>${avs}</button>${kids}</div>`}
+function projectPane(p){const T=UI.tree,c=boardCounts(p);
+  if(!T.open)return `<div class="jrail"><button class="chev" id="bTree" aria-expanded="false" aria-label="Show user stories" title="Show user stories">›</button><b class="jrk">${p.key}</b>${c.working?`<i class="bw" title="agents working">${c.working}</i>`:''}${c.waiting?`<i class="bo" title="waiting for a person">${c.waiting}</i>`:''}<i class="bd" title="done">${c.done}/${c.total}</i></div>`;
+  const rows=boardStories(p);
+  let body='';
+  if(T.view==='backlog')body=`${p.backlog.map(b=>`<div class="tn l2">${ji('To do')}<span class="k">${esc(b[0])}</span><span class="tt">${esc(b[1])}</span></div>`).join('')}${p.more?`<div class="tn l2 note2">+ ${p.more} more in the backlog</div>`:''}`;
+  else body=GROUPS.map(([g,sts])=>{const list=rows.filter(r=>sts.includes(r.status));const key='g-'+g;const isDone=g==='Done';const open=isDone?(T.exp.has(key)||list.some(r=>r.live&&S.applied.length)):true;
+      return `<div class="grp${g==='Waiting for a person'&&list.length?' att':''}"><button class="tn gh" ${isDone?`data-texp="${key}"`:''} aria-expanded="${open}"><span class="car">${isDone?(open?'▾':'▸'):''}</span><span class="tt">${g}</span><span class="cnt">${list.length}</span></button>${open?list.map(r=>storyNode(p,r)).join('')||'<div class="tn l2 note2">None</div>':''}</div>`}).join('')
+    +(started?'':`<button class="tn l2 newst" data-new="${p.id}"><span class="car"></span><span class="plus">+</span><span class="tt">New story</span></button>`);
+  return `<div class="jh"><div><b>${esc(p.name)}</b><span class="k">Jira board ${p.key}</span></div><button class="chev" id="bTree" aria-expanded="true" aria-label="Collapse the user stories pane" title="Collapse">‹</button></div>
+  <button class="tn ovw${route==='project-'+p.id?' sel':''}" data-go="project-${p.id}"><span class="tt">Overview</span></button>
+  <div class="sph"><b>${esc(p.sprint)}</b><span class="cnt">${c.done}/${c.total} done</span></div><div class="jbar"><i style="width:${c.total?c.done/c.total*100:0}%"></i></div>
+  <div class="jseg" role="group" aria-label="Show">${[['sprint','Sprint'],['backlog','Backlog · '+(p.backlog.length+p.more)]].map(v=>`<button class="${T.view===v[0]?'on':''}" data-tview="${v[0]}">${v[1]}</button>`).join('')}</div>
+  <div class="jtree">${body}</div><p class="jnote">Sample board. The demo story updates live; its sub-tasks appear when the tech lead approves the plan.</p>`}
+function vStory(p,key){const r=boardStories(p).find(x=>x.key===key);if(!r)return vProject(p);
+  crumbs([['Portfolio','portfolio'],[p.name,'project-'+p.id],[r.key+' · '+r.title,'story-'+r.key]]);
+  return `<section class="pg"><div class="ph"><div><h2>${esc(r.key)} · ${esc(r.title)}</h2><p class="lead">Jira user story · ${esc(p.sprint)} · ${tag(r.status,SCOL[r.status]||'idle')}</p></div></div>
+  <div class="kpis"><div><b>${r.stage>=0?esc(STAGES[r.stage][0]):'–'}</b><span>stage in the factory</span></div><div><b>${r.subs?r.subs.length:0}</b><span>sub-tasks</span></div><div><b>${r.agents||0}</b><span>agents working now</span></div></div>
+  ${r.subs?`<h3 class="sh">Sub-tasks</h3><div class="tbl"><table><thead><tr><th>Sub-task</th><th>Status</th></tr></thead><tbody>${r.subs.map(x=>`<tr><td><span class="mono">${esc(x[0])}</span> ${esc(x[1])}</td><td>${tag(x[2],SCOL[x[2]]||'idle')}</td></tr>`).join('')}</tbody></table></div>`:''}
+  <p class="note" style="margin-top:16px">Sample story to illustrate the board. ${r.pick?'This story can be run in the demo: choose it while no run is in progress.':'Only the demo stories can be run.'}</p></section>`}
 function vRun(){
   const p=projOf(SP.project);
-  crumbs([['Portfolio','portfolio'],[p.name,'project-'+p.id],[SP.reqId+' · '+SP.title,runHash()]]);
+  crumbs([['Portfolio','portfolio'],[p.name,'project-'+p.id],[SP.story+' · '+SP.title,runHash()]]);
   return `<section class="pg run">
   ${counters()}
   ${reqBlock()}
-  <div class="track">${STAGES.map((x,j)=>`<div class="${x[2]?'gate ':''}${j<S.stage||S.done?'done':j===S.stage?'now':''}"><b>${j+1}</b><span>${x[0]}</span><small>${j===3&&S.plan&&S.gates['GATE-PLAN']?.status==='Approved'?S.plan.builders+' builders in parallel':x[1]}${x[2]&&S.gates[j===2?'GATE-PLAN':'GATE-MERGE']?.status==='Approved'?' · approved':''}</small></div>`).join('')}</div>
+  <div class="track">${STAGES.map((x,j)=>`<div class="${x[2]?'gate ':''}${j<S.stage||S.done?'done':j===S.stage?'now':''}"><b>${j+1}</b><span>${x[0]}</span><small>${j===3&&S.plan&&S.gates['GATE-PLAN']?.status==='Approved'?S.plan.builders+' builders '+(S.plan.parallel?'in parallel':'in sequence'):x[1]}${x[2]&&S.gates[j===2?'GATE-PLAN':'GATE-MERGE']?.status==='Approved'?' · approved':''}</small></div>`).join('')}</div>
   <div class="mainx"><div class="maincol">${stagePanel()}${crew()}</div>${feed()}</div>
   ${evidence()}
   </section>`;
 }
 function vAgent(id){
   const A=AGENTS[id],a=S.agents[id];if(!A)return vPortfolio();
-  crumbs([['Portfolio','portfolio'],[projOf(SP.project).name,'project-'+SP.project],[SP.reqId,runHash()],[full(id),'agent-'+id.toLowerCase()]]);
+  crumbs([['Portfolio','portfolio'],[projOf(SP.project).name,'project-'+SP.project],[SP.story,runHash()],[full(id),'agent-'+id.toLowerCase()]]);
   const story=A.story&&S.stories[A.story];
   const el=a.started==null?'Not started':mmss((a.ended??simNow())-a.started);
   return `<section class="pg"><h2>${esc(full(id))}</h2><p class="lead">${esc(A.jobLong)} · ${tag(agentState(id)[0],agentState(id)[1])}<br><span class="mono">${id}</span> · ${esc(A.role)} · model ${esc(A.model)}</p>
@@ -974,8 +1114,8 @@ function modal(html){$('md').innerHTML=`<button class="x" id="mx">Close</button>
 function closeModal(){$('ov').hidden=true}
 function evModal(key){
   const [k,id]=key.split(':');
-  if(k==='story'){const s=S.stories[id];if(!s)return;modal(`<h3>${esc(s.id)} · ${esc(s.title)}</h3><p>${tag(s.status,'run')} ${s.kind} story · Jira ticket (simulated)</p><h4>User story</h4><p>${esc(s.us)}</p><h4>Acceptance criteria</h4><ul>${s.ac.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)}
-  else if(k==='reqfull'){const st=Object.values(S.stories);modal(`<h3>${esc(SP.reqId)} · ${esc(SP.title)}</h3><p class="note">${esc(SP.source)} · ${tag(reqStatus()[0],reqStatus()[1])}</p><h4>Requirement</h4><p><b>${esc(started?SP.text:draftText)}</b></p><h4>Notes</h4><p>${esc(SP.notes)}</p><h4>Tasks</h4>${S.gates['GATE-PLAN']?.status==='Approved'?st.map(x=>`<p><span class="mono">${x.id}</span> · <b>${esc(x.title)}</b><br>${esc(x.us)}</p><ul>${x.ac.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`).join(''):st.length?`<p class="note">The planner has proposed ${st.length} task${st.length>1?'s':''}. They are listed here once the product owner approves the plan.</p>`:'<p class="note">The planner agent writes the tasks when it plans the work.</p>'}`)}
+  if(k==='story'){const s=S.stories[id];if(!s)return;modal(`<h3>${esc(s.id)} · ${esc(s.title)}</h3><p>${tag(S.jira.subs[s.id]||(S.jira.created?'To do':'Proposed'),'run')} ${s.kind} sub-task of ${esc(IDS.req)} · Jira (simulated)</p><h4>What it delivers</h4><p>${esc(s.us)}</p><h4>Acceptance criteria</h4><ul>${s.ac.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)}
+  else if(k==='reqfull'){const st=Object.values(S.stories);modal(`<h3>${esc(SP.story)} · ${esc(SP.title)}</h3><p class="note">Jira user story (simulated) · ${esc(projOf(SP.project).name)} · ${esc(SP.sprint)} · ${tag(reqStatus()[0],reqStatus()[1])}</p><h4>Story</h4><p><b>${esc(started?SP.text:draftText)}</b></p><h4>Acceptance criteria</h4><ul>${SP.sac.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><h4>Epic</h4><p>${esc(SP.epic)} · requirement in ${esc(SP.source)}</p><h4>Sub-tasks</h4>${S.jira.created?st.map(x=>`<p><span class="mono">${x.id}</span> · <b>${esc(x.title)}</b> · ${tag(S.jira.subs[x.id]||'To do',SCOL[S.jira.subs[x.id]]||'idle')}<br>${esc(x.us)}</p>`).join(''):st.length?`<p class="note">Pia has proposed ${st.length} sub-task${st.length>1?'s':''}. They are created in Jira once the tech lead approves the plan.</p>`:'<p class="note">Pia creates the sub-tasks when she plans the work.</p>'}`)}
   else if(k==='req'){modal(`<h3>${esc(S.req.id)} · ${esc(S.req.title)}</h3><p class="note">${esc(S.req.source)}</p><p>${esc(S.req.text)}</p>`)}
   else if(k==='contract'){const c=S.contract;modal(`<h3>API contract ${esc(c.id)}</h3><p>${tag('Frozen','done')} Both agents build against this version.</p><dl><dt>Endpoint</dt><dd class="mono">${esc(c.endpoint)}</dd><dt>Request</dt><dd class="mono">${esc(c.request)}</dd><dt>Response</dt><dd class="mono">${esc(c.response)}</dd></dl>`)}
   else if(k==='cand'){const c=S.candidates[id];modal(`<h3>Candidate ${esc(c.id)}</h3><dl><dt>Combined from</dt><dd class="mono">${c.patches.join(' + ')}</dd><dt>Base commit</dt><dd class="mono">${esc(c.base)} (simulated)</dd><dt>Checks</dt><dd>${Object.values(S.checks).filter(x=>x.candidate===c.id).map(x=>esc(x.suite)+': '+esc(x.status)).join('<br>')||'None yet'}</dd></dl>`)}
@@ -1016,22 +1156,29 @@ let route='portfolio';
 function render(){
   let h=(location.hash||'#portfolio').slice(1);
   if(h==='run'){h=runHash();setHash(h)}
-  if(h.startsWith('req-')&&h!==runHash()){const k=PRESETS.find(x=>'req-'+num(SPECS[x])===h);if(k&&!started){pickKey=k;SP=SPECS[k];draftText=SP.text;script=buildScript(repairPick,SP);S=initState(repairPick)}else{h=runHash();setHash(h)}}
+  if(h.startsWith('run-')&&h!==runHash()){const k=PRESETS.find(x=>runKey(SPECS[x])===h);if(k&&!started){pickKey=k;SP=SPECS[k];draftText=SP.text;script=buildScript(repairPick,SP);S=initState(repairPick)}else{h=runHash();setHash(h)}}
   route=h;
   const v=$('view');const tl=$('flist');const keep=tl&&tl.scrollHeight-tl.scrollTop-tl.clientHeight<40;
   const ta=$('reqText');const hadFocus=ta&&document.activeElement===ta;const sel=hadFocus?[ta.selectionStart,ta.selectionEnd]:null;
-  if(h.startsWith('project-')){const p=projOf(h.slice(8));v.innerHTML=p?vProject(p):vPortfolio()}
-  else if(h.startsWith('req-'))v.innerHTML=vRun();
-  else if(h.startsWith('agent-')){const id=Object.keys(AGENTS).find(k=>'agent-'+k.toLowerCase()===h);v.innerHTML=id?vAgent(id):vPortfolio()}
+  let paneP=null;
+  if(h.startsWith('project-')){const p=projOf(h.slice(8));paneP=p;v.innerHTML=p?vProject(p):vPortfolio()}
+  else if(h.startsWith('story-')){const k=h.slice(6);const p=PROJ.find(x=>x.reqs.some(r=>r[0]===k));paneP=p;v.innerHTML=p?vStory(p,k):vPortfolio()}
+  else if(h.startsWith('run-')){paneP=projOf(SP.project);v.innerHTML=vRun()}
+  else if(h.startsWith('agent-')){const id=Object.keys(AGENTS).find(k=>'agent-'+k.toLowerCase()===h);paneP=id?projOf(SP.project):null;v.innerHTML=id?vAgent(id):vPortfolio()}
   else v.innerHTML=vPortfolio();
+  $('jira').innerHTML=paneP?projectPane(paneP):'';$('shell').classList.toggle('nopane',!paneP);$('shell').classList.toggle('closed',!!paneP&&!UI.tree.open);
   const t2=$('flist');if(t2&&(keep||!tl))t2.scrollTop=t2.scrollHeight;
   document.querySelectorAll('.term').forEach(x=>x.scrollTop=x.scrollHeight);
   if(hadFocus&&$('reqText')){$('reqText').focus();$('reqText').setSelectionRange(sel[0],sel[1])}
 }
 addEventListener('hashchange',()=>{if(quietHash&&location.hash.slice(1)===quietHash){quietHash=null;return}render();scrollTo(0,0)});
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button,[data-go],[data-pick]');if(!b)return;
-  if(b.dataset.pick){pick(b.dataset.pick);if(!location.hash.startsWith('#req-'))location.hash=runHash();return}
+  const b=e.target.closest('button,[data-go],[data-pick],[data-texp],[data-new]');if(!b)return;
+  const tx=e.target.closest('[data-texp]');if(tx){const k=tx.dataset.texp;UI.tree.exp.has(k)?UI.tree.exp.delete(k):UI.tree.exp.add(k);render();return}
+  if(b.dataset.new){newStory(b.dataset.new);return}
+  if(b.dataset.tview){UI.tree.view=b.dataset.tview;render();return}
+  if(b.id==='bTree'){UI.tree.open=!UI.tree.open;render();return}
+  if(b.dataset.pick){pick(b.dataset.pick);if(!location.hash.startsWith('#run-'))location.hash=runHash();return}
   if(b.dataset.go){location.hash=b.dataset.go;return}
   if(b.dataset.ev){evModal(b.dataset.ev);return}
   if(b.dataset.tile){const k=b.dataset.tile;UI.tiles.has(k)?UI.tiles.delete(k):UI.tiles.add(k);render();return}
@@ -1041,7 +1188,7 @@ document.addEventListener('click',e=>{
   switch(b.id){case 'bStart':start();break;case 'bPause':togglePause();break;case 'bNext':next();break;case 'bReset':reset();break;
     case 'btnApprove':approve();break;case 'btnApp':appModal();break;case 'mx':closeModal();break;}
 });
-document.addEventListener('input',e=>{if(e.target.id==='reqText'&&!started){draftText=e.target.value;document.querySelectorAll('.chipb').forEach(c=>c.classList.toggle('on',c.dataset.pick===pickKey&&draftText===SPECS[pickKey].text))}});
+document.addEventListener('input',e=>{if(e.target.id==='reqText'&&!started){draftText=e.target.value;if(UI.err){UI.err='';const m=$('reqErr');if(m)m.textContent=''}document.querySelectorAll('.chipb').forEach(c=>c.classList.toggle('on',c.dataset.pick===pickKey&&draftText===SPECS[pickKey].text))}});
 document.addEventListener('change',e=>{if(e.target.id==='bRepair')setRepair(e.target.checked);if(e.target.id==='bSpeed'){speed=+e.target.value;schedule()}if(e.target.id==='bTech'){UI.tech=e.target.checked;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeModal();if(e.key==='Enter'&&e.target.matches('tr[data-go],tr[data-pick]'))e.target.click()});
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
@@ -1049,47 +1196,28 @@ window.SFCR={get state(){return S},get index(){return i},get script(){return scr
 render();
 </script>
 <script>
-/* Live adapter: keep the revised renderer and feed it persisted factory events. */
+/* Live adapter: feed persisted backend events into the revised reference renderer. */
 (async function(){
   if(new URLSearchParams(location.search).get('mode')!=='live') return;
-  const API='http://localhost:8005'; let seen=0;
-  const ids={plan:'AG-PI-01',fe:'AG-FE-01',be:'AG-BE-01',rv:'AG-RV-01'};
-  function adapt(x){
-    const base={t:x.id};
-    if(x.kind==='plan.ready') return {...base,type:'plan.ready',tasks:2,parallel:2,builders:2,summary:x.message};
-    if(x.kind==='gate.opened') return {...base,type:'gate.opened',gate:x.stage==='Approve plan'?'GATE-PLAN':'GATE-MERGE',name:x.stage,role:x.stage==='Approve plan'?'Product owner':'Tech lead'};
-    if(x.kind==='gate.approved') return {...base,type:'gate.approved',gate:x.stage==='Approve plan'?'GATE-PLAN':'GATE-MERGE',by:'Local operator',at:x.id};
-    if(x.kind==='worker.completed') return {...base,type:'ticket.patch_ready',agent:/frontend/i.test(x.message)?ids.fe:ids.be,story:/frontend/i.test(x.message)?'STY-101-FE':'STY-101-BE',patch:x.commit_id||'local-commit',files:1};
-    if(x.kind==='candidate.created') return {...base,type:'candidate.created',candidate:x.commit_id||'CAND-LOCAL',patches:2,base:'main'};
-    if(x.kind==='review.passed') return {...base,type:'review.passed',candidate:x.commit_id||'CAND-LOCAL',note:x.message};
-    if(x.kind==='test.passed') return {...base,type:'test.passed',check:'TEST-LOCAL',suite:'Verification',candidate:x.commit_id||'CAND-LOCAL',passed:1,total:1};
-    if(x.kind==='pr.merged') return {...base,type:'pr.merged',commit:x.commit_id||'merge-local',branch:'main'};
-    if(x.kind==='release.deployed') return {...base,type:'release.deployed',release:'REL-LOCAL',environment:'demo',commit:x.commit_id||'merge-local'};
-    if(x.kind==='deploy.verified') return {...base,type:'deploy.verified',check:'VERIFY-LOCAL',checks:['API check passed']};
+  const API='http://localhost:8005'; let seen=0, liveRun=null;
+  const ids={pi:'AG-PI-01',fe:'AG-FE-01',be:'AG-BE-01',rv:'AG-RV-01'};
+  function adapt(x){const base={t:x.id};
+    if(x.kind==='plan.ready')return {...base,type:'plan.ready',tasks:2,parallel:2,builders:2,summary:x.message};
+    if(x.kind==='gate.opened')return {...base,type:'gate.opened',gate:x.stage==='Approve plan'?'GATE-PLAN':'GATE-MERGE',name:x.stage,role:x.stage==='Approve plan'?'Product owner':'Tech lead'};
+    if(x.kind==='gate.approved')return {...base,type:'gate.approved',gate:x.stage==='Approve plan'?'GATE-PLAN':'GATE-MERGE',by:'Local operator',at:x.id};
+    if(x.kind==='worker.completed')return {...base,type:'ticket.patch_ready',agent:/frontend/i.test(x.message)?ids.fe:ids.be,story:/frontend/i.test(x.message)?'STY-101-FE':'STY-101-BE',patch:x.commit_id||'local-commit',files:1};
+    if(x.kind==='candidate.created')return {...base,type:'candidate.created',candidate:x.commit_id||'CAND-LOCAL',patches:2,base:'main'};
+    if(x.kind==='review.passed')return {...base,type:'review.passed',candidate:x.commit_id||'CAND-LOCAL',note:x.message};
+    if(x.kind==='test.passed')return {...base,type:'test.passed',check:'TEST-LOCAL',suite:'Verification',candidate:x.commit_id||'CAND-LOCAL',passed:1,total:1};
+    if(x.kind==='pr.merged')return {...base,type:'pr.merged',commit:x.commit_id||'merge-local',branch:'main'};
+    if(x.kind==='release.deployed')return {...base,type:'release.deployed',release:'REL-LOCAL',environment:'demo',commit:x.commit_id||'merge-local'};
+    if(x.kind==='deploy.verified')return {...base,type:'deploy.verified',check:'VERIFY-LOCAL',checks:['API check passed']};
     return null;
   }
-  async function poll(){
-    try{
-      const r=await fetch(API+'/api/latest-run'); if(!r.ok)return;
-      const data=await r.json(); if(data.run_id)liveRun=data.run_id; const events=data.events||[];
-      for(const x of events.slice(seen)){const e=adapt(x);if(e)SFCR.apply(SFCR.state,e)}
-      seen=events.length; if(events.length) dispatchEvent(new HashChangeEvent('hashchange'));
-    }catch(_){/* backend may be starting */}
-  }
-  let liveRun=null;
+  async function poll(){try{const r=await fetch(API+'/api/latest-run');if(!r.ok)return;const data=await r.json();if(data.run_id)liveRun=data.run_id;const events=data.events||[];for(const x of events.slice(seen)){const e=adapt(x);if(e)SFCR.apply(SFCR.state,e)}seen=events.length;if(events.length)dispatchEvent(new HashChangeEvent('hashchange'))}catch(_){}}
   async function post(path,body){const r=await fetch(API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})});if(!r.ok)throw new Error(await r.text());return r.json()}
-  document.addEventListener('click',async function(ev){
-    const b=ev.target.closest('button'); if(!b)return;
-    if(!['bStart','btnApprove','bNext'].includes(b.id))return;
-    ev.preventDefault(); ev.stopImmediatePropagation();
-    try{
-      if(b.id==='bStart'){const x=await post('/api/runs');liveRun=x.run_id;location.hash='req-101';}
-      else if(b.id==='btnApprove'&&liveRun){const gate=SFCR.state.openGate;await post('/api/runs/'+liveRun+'/'+(gate==='GATE-PLAN'?'approve-plan':'approve-merge'),{approver:'Local operator'});}
-      else if(b.id==='bNext'&&liveRun){await post('/api/runs/'+liveRun+'/build');}
-      await poll();
-    }catch(err){console.error('Live action failed',err)}
-  },true);
-  await poll(); setInterval(poll,1500);
+  document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b||!['bStart','btnApprove','bNext'].includes(b.id))return;ev.preventDefault();ev.stopImmediatePropagation();try{if(b.id==='bStart'){const x=await post('/api/runs');liveRun=x.run_id;location.hash='req-101'}else if(b.id==='btnApprove'&&liveRun){const gate=SFCR.state.openGate;await post('/api/runs/'+liveRun+'/'+(gate==='GATE-PLAN'?'approve-plan':'approve-merge'),{approver:'Local operator'})}else if(b.id==='bNext'&&liveRun){await post('/api/runs/'+liveRun+'/build')}await poll()}catch(err){console.error('Live action failed',err)}},true);
+  await poll();setInterval(poll,1500);
 })();
 </script>
 </body>
