@@ -1199,7 +1199,7 @@ render();
 /* Live adapter: feed persisted backend events into the revised reference renderer. */
 (async function(){
   if(new URLSearchParams(location.search).get('mode')!=='live') return;
-  const API='http://localhost:8005'; let seen=0, liveRun=null;
+  const API=`http://${location.hostname}:8005`; let seen=0, liveRun=null;
   const ids={pi:'AG-PI-01',fe:'AG-FE-01',be:'AG-BE-01',rv:'AG-RV-01'};
   function adapt(x){const base={t:x.id};
     if(x.kind==='plan.ready')return {...base,type:'plan.ready',tasks:2,parallel:2,builders:2,summary:x.message};

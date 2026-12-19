@@ -31,7 +31,7 @@ class Event(Base):
 
 Base.metadata.create_all(engine)
 app = FastAPI(title="swfactory live control room")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://10.8.0.3:5173"], allow_methods=["*"], allow_headers=["*"])
 
 class Approval(BaseModel): approver: str
 
